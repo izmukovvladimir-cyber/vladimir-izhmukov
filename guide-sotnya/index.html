@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>100 MCP-серверов для Claude: список и установка</title><meta name="description" content="Сто лучших MCP-серверов для Claude со ссылками на официальные страницы. Как установить MCP в Claude Desktop и Claude Code, что ставить первым и как проверить сервер."><meta property="og:description" content="Сто лучших MCP-серверов для Claude со ссылками на официальные страницы. Как установить MCP в Claude Desktop и Claude Code, что ставить первым и как проверить сервер."><meta name="twitter:description" content="Сто лучших MCP-серверов для Claude со ссылками на официальные страницы. Как установить MCP в Claude Desktop и Claude Code, что ставить первым и как проверить сервер."><link rel="canonical" href="https://vladimir-izhmukov.ru/guide-sotnya/"><meta property="og:url" content="https://vladimir-izhmukov.ru/guide-sotnya/"><meta property="og:title" content="100 MCP-серверов для Claude: список и установка"><meta name="twitter:title" content="100 MCP-серверов для Claude: список и установка"><meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Владимир Ижмуков"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110633946,'init',{webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src='https://mc.yandex.ru/watch/110633946' style='position:absolute;left:-9999px' alt=''></div></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"><style>
+:root{
+--accent:#bff03a;--accent-ink:#16180f;--ink:#16180f;--offwhite:#ffffff;
+--bg-light:#f6f4ec;--bg-dark:#14150f;
+--bg:var(--bg-light);--text:#1c1c1f;--muted:#6b7280;--surface:#ffffff;
+--card-bg:rgba(0,0,0,.035);--card-border:rgba(0,0,0,.10);--hair:rgba(0,0,0,.08);
+--dot:rgba(0,0,0,.05);--shadow:0 10px 30px rgba(0,0,0,.10);
+--font-display:'Inter Tight',system-ui,sans-serif;
+--font-body:'Inter',system-ui,-apple-system,sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,monospace;
+--font-serif:'PT Serif',Georgia,serif;
+}
+:root[data-theme=dark]{
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]){
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--font-mono)}
+/* ============ header ============ */
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hair)}
+.hd-in{height:66px;max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:24px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.04em;text-transform:uppercase;color:var(--text);display:inline-flex;align-items:center;flex:none;white-space:nowrap}
+.logo .sq{width:8px;height:8px;background:var(--accent);border:1.5px solid var(--ink);display:inline-block;margin:0 5px 0 3px}
+:root[data-theme=dark] .logo .sq{border-color:rgba(255,255,255,.7)}
+.hd-nav{display:flex;align-items:center;gap:22px;font-size:14px;flex:none}
+.hd-nav a{color:var(--muted);position:relative;padding:4px 1px;transition:color .15s;white-space:nowrap}
+.hd-nav a:hover{color:var(--text)}
+.hd-nav a.cur{color:var(--text);font-weight:600}
+.hd-nav a.cur::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--text);opacity:.8}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tgl{width:34px;height:34px;border:1px solid var(--hair);border-radius:9px;display:grid;place-items:center;color:var(--text);background:none;cursor:pointer;padding:0;transition:border-color .15s}
+.tgl:hover{border-color:var(--muted)}
+.tgl svg{display:block;width:15px;height:15px}
+.tgl .ic-sun{display:none}
+:root[data-theme=dark] .tgl .ic-sun{display:block}
+:root[data-theme=dark] .tgl .ic-moon{display:none}
+.hd-btn{font-family:var(--font-display);font-size:14px;font-weight:600;padding:10px 17px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);transition:transform .12s;flex:none}
+.hd-btn:hover{transform:translateY(-1px)}
+.hd-btn .ar{transition:transform .15s}
+.hd-btn:hover .ar{transform:translateX(3px)}
+:root[data-theme=dark] .hd-btn{border-color:var(--accent)}
+/* ============ shell ============ */
+.wrap{max-width:1340px;margin:0 auto;padding:0 44px 60px}
+.eyebrow{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.eyebrow .dot{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .eyebrow .dot{outline-color:rgba(255,255,255,.35)}
+/* ============ hero ============ */
+.hero{margin:26px 0 6px;border-radius:18px;overflow:hidden;background:var(--ink);color:#f5f5f0;position:relative;min-height:340px;display:flex}
+/* the cover art already carries the dot-grid, the lime bloom and the dark left half the
+   headline sits on, so the CSS grid/glow layers stay off (two of each only muddies it) */
+.hero .art{position:absolute;inset:0;background:var(--ink) url('/media/hero-kb.jpg') center right/cover no-repeat}
+/* /about/ reuses the hero card, but its column is half the width of the index, so the copy
+   cannot lie ON the portrait (it landed straight on his face). The art takes the right half,
+   the copy the left, and a fade on the art's left edge stitches the two together */
+.hero.about-hero{min-height:420px}
+.hero.about-hero .art{left:auto;right:0;width:50%;background:url('/media/about-vladimir.jpg') right center/cover no-repeat;
+-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 44%);mask-image:linear-gradient(90deg,transparent 0%,#000 44%)}
+.hero.about-hero .txt{max-width:50%;background:none}
+.hero.about-hero h1{font-size:32px;max-width:12ch}
+.hero.about-hero .desc{font-size:15px;max-width:30ch}
+@media(max-width:760px){
+/* stacked: portrait on top as a band, copy under it on solid ink, nothing overlaps */
+.hero.about-hero{display:block;padding-top:210px}
+.hero.about-hero .art{left:0;right:0;width:100%;height:230px;background-position:center 22%;
+-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.hero.about-hero .txt{max-width:100%;padding-top:6px}
+.hero.about-hero h1{font-size:27px;max-width:none}
+.hero.about-hero .desc{max-width:none}
+}
+.hero .grid{display:none}
+.hero .glow{display:none}
+/* scrim keeps the copy on dark whatever the glow does behind it (on narrow screens the
+   glow otherwise floods the whole card and the title lands on bright lime) */
+.hero .txt{position:relative;z-index:2;padding:44px 44px 38px;display:flex;flex-direction:column;max-width:760px;
+background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 88%,transparent) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 62%,transparent 100%)}
+.hero .eyebrow{color:var(--accent)}
+/* hero is always the dark ink card, so its title must not follow --text (black on black in light theme) */
+.hero h1{font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:18px 0 14px;max-width:17ch;color:#f5f5f0}
+.hero .desc{font-size:16px;line-height:1.55;color:rgba(245,245,240,.72);max-width:52ch;margin:0}
+.hero .read{margin-top:auto;padding-top:30px;display:inline-flex;align-items:center;gap:14px;color:#fbfbf8;cursor:pointer;align-self:flex-start}
+.hero .read .circ{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);flex:none;transition:transform .15s}
+.hero .read:hover .circ{transform:translateX(3px)}
+.hero .read .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* ============ search ============ */
+/* the codeword box. while Instagram DM is blocked the funnel cannot deliver a magnet,
+   so the caption sends people here and they type the same word into this field. it has
+   to be the first thing seen under the hero, hence the size and the accent border. */
+/* the sticky header would otherwise cover the label when we land here via ?q= or the
+   hero button, so keep its height as scroll margin */
+.srch{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--hair);scroll-margin-top:84px}
+.srch-l{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 10px}
+.srch-w{position:relative;display:flex;align-items:center}
+.srch-w .ic{position:absolute;left:18px;width:17px;height:17px;flex:none;opacity:.55;pointer-events:none}
+#q{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;color:var(--text);background:var(--card-bg);
+border:1.5px solid var(--card-border);border-radius:999px;padding:16px 52px 16px 46px;outline:none;transition:border-color .15s}
+#q::placeholder{color:var(--muted)}
+#q:focus{border-color:var(--ink)}
+:root[data-theme=dark] #q:focus{border-color:var(--accent)}
+.srch-x{position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--muted);
+font-size:19px;line-height:1;cursor:pointer;display:none;place-items:center;font-family:inherit}
+.srch-x:hover{color:var(--text)}
+.srch-x.on{display:grid}
+@media(max-width:640px){#q{font-size:16px;padding:14px 46px 14px 42px}}
+/* ============ tabs ============ */
+/* grid, not flex-wrap: inline chips left a ragged right edge and one orphan on the
+   second row. auto-fit + minmax(240px) resolves to exactly 5 columns on a 1440 shell
+   (avail 1352px: 6 cols would need 240*6+8*5=1480), so 10 chips read as a deliberate
+   5+5 block. Narrow screens re-solve to 4/3/2 columns via the overrides below. */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:20px 0 0}
+.tab{font-size:13px;font-weight:500;padding:9px 14px;border-radius:999px;border:1px solid var(--card-border);color:var(--muted);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .15s,color .15s;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0}
+.tab:hover{color:var(--text);border-color:var(--muted)}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+:root[data-theme=dark] .tab.on{border-color:var(--accent)}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:18px 0 14px}
+/* ============ cards ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{border:1px solid var(--card-border);border-radius:14px;padding:18px;background:var(--card-bg);display:flex;flex-direction:column;gap:9px;min-height:158px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+:root[data-theme=dark] .card:hover{border-color:var(--accent)}
+.card .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.card .tag .d{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .card .tag .d{outline-color:rgba(255,255,255,.35)}
+.card .ct{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
+.card .cd{font-size:13.5px;color:var(--muted);line-height:1.5;flex:1;margin:0}
+.card .cm{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.empty{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--muted);padding:30px 0}
+/* ============ article ============ */
+.page{max-width:760px;margin:0 auto;padding:34px 44px 60px}
+.pcol{min-width:0}
+/* ============ toc: long guides only (4+ sections), shell adds .has-toc ============ */
+/* the reading column keeps the exact measure of a short guide (672px = 760 minus the
+   44px gutters), the menu hangs to its right and the pair is centered together, so a
+   long guide reads at the same width as a short one. */
+.page.has-toc{max-width:1180px;display:grid;grid-template-columns:minmax(0,672px) 200px;gap:44px;justify-content:center;align-items:start}
+/* padding-top 0 so «На странице» sits on the breadcrumb line of the article column */
+.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:12.5px;padding:0 0 24px}
+.toc .h{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-left:13px}
+/* the marker gutter is always reserved (transparent border), so switching sections
+   recolors in place instead of nudging the text. NB: .toc scrolls on the y axis, which
+   makes the x axis a scroll box too, so a negative margin here would be clipped away. */
+.toc a{display:block;color:var(--muted);padding:5px 0 5px 11px;line-height:1.4;border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);font-weight:600;border-left-color:var(--accent)}
+.toc{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.18) transparent}
+.toc::-webkit-scrollbar{width:5px}
+.toc::-webkit-scrollbar-track{background:transparent}
+.toc::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:10px}
+:root[data-theme=dark] .toc{scrollbar-color:rgba(255,255,255,.2) transparent}
+:root[data-theme=dark] .toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+/* anchor lands below the sticky header, not under it */
+.sec h2[id]{scroll-margin-top:86px}
+/* no room for a side column: fall back to the plain reading page */
+@media(max-width:1100px){
+.page.has-toc{display:block;max-width:760px}
+.toc{display:none}
+}
+.bc{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.bc a:hover{color:var(--text)}
+h1{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0 0 6px;color:var(--text)}
+.lead{font-family:var(--font-serif);font-size:20px;line-height:1.5;font-weight:700;color:var(--text);border-left:3px solid var(--accent);padding-left:18px;margin:20px 0 22px}
+.meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--hair);margin-bottom:26px}
+.how{border:1px solid var(--card-border);border-radius:12px;background:var(--surface);padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.56;color:var(--text)}
+/* book-style contents: guides split into parts ("parts" in content json) */
+.book{border:1.5px solid var(--ink);border-radius:14px;background:var(--card-bg);padding:20px 22px;margin:22px 0}
+.book .h{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 12px}
+.book .bpart{padding:12px 0;border-top:1px solid var(--card-border)}
+.book .bph{display:block;font-family:var(--font-display);font-size:16.5px;font-weight:700;color:var(--text)}
+.book .bph .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:13px}
+.book .bpart p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:6px 0 8px}
+.book ol{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.6}
+.book ol a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--card-border)}
+.part-h{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-.02em;margin:40px 0 4px;scroll-margin-top:86px}
+.part-h .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;font-size:16px;vertical-align:middle}
+.part-d{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+.p,.sec{border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);padding:20px;margin:18px 0}
+.p .num{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border:1px solid var(--ink);padding:3px 10px;margin-bottom:10px}
+:root[data-theme=dark] .p .num{border-color:var(--accent)}
+.p h2{font-family:var(--font-display);font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.p .when{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.sec h2{font-family:var(--font-display);font-size:22px;margin:0 0 10px;font-weight:700;letter-spacing:-.015em}
+.sec h3{font-family:var(--font-display);font-size:17px;margin:18px 0 6px;font-weight:700}
+.sec p,.p p{font-size:15.5px;line-height:1.66;margin:10px 0}
+.sec ol,.sec ul{margin:8px 0;padding-left:22px;font-size:15.5px;line-height:1.66}
+.sec li{margin:0 0 7px}
+.sec li::marker{color:var(--muted)}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.box{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;color:var(--text);overflow-x:auto}
+.copy{font-family:var(--font-mono);font-size:11px;color:var(--muted);background:none;border:1px solid var(--card-border);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.copy:hover{color:var(--text);border-color:var(--muted)}
+.copy.done{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+.ex{font-size:14px;color:var(--muted);margin-top:12px}
+.ex b{color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.cardb{background:var(--surface);border:1px solid var(--card-border);border-radius:12px;padding:14px 16px}
+.cardb h3{font-family:var(--font-display);margin:0 0 6px;font-size:16px}
+.cardb ul,.cardb ol{padding-left:18px;margin:6px 0;font-size:14.5px}
+.cardb p{font-size:14.5px;margin:6px 0}
+.quote{font-family:var(--font-serif);font-style:italic;color:var(--text);opacity:.85;border-left:3px solid var(--accent);padding-left:14px;margin:14px 0;font-size:15.5px}
+.note{font-size:14.5px;line-height:1.56;color:var(--text);background:var(--surface);border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:14px 0}
+.linkbtn{display:inline-block;margin:12px 0 4px;font-weight:600;font-size:15px;color:var(--text);word-break:break-word;border-bottom:2px solid var(--accent)}
+.lnk{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.lnk:hover{opacity:.75}
+.blogx{max-width:760px;margin:34px auto 0}
+.blogx .sec h3{margin:18px 0 4px}
+.blogx .sec ul{margin:4px 0 0}
+.linkbtn:hover{opacity:.75}
+.mid{margin:26px 0;text-align:center}
+.mid a{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--offwhite);border:1px solid var(--ink)}
+:root[data-theme=dark] .mid a{background:var(--surface);border-color:var(--accent);color:var(--text)}
+/* ============ CTA ============ */
+.cta{margin:40px 0 6px;padding:30px 32px;border-radius:18px;background:var(--ink);color:#f5f5f0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:10px 10px}
+.cta .ttl{font-family:var(--font-display);font-size:25px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px}
+.cta .sub{font-size:14.5px;line-height:1.55;color:rgba(245,245,240,.68);margin:0 0 20px;max-width:60ch}
+.cta .eyebrow{color:var(--accent)}
+.cta-btn{font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);display:inline-flex;align-items:center;gap:9px}
+.cta-btn:hover{transform:translateY(-1px)}
+/* ============ footer ============ */
+.ft{border-top:1px solid var(--hair);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px;padding:36px 0 26px}
+.ft-in{max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ft-in .logo{font-size:17px}
+.ft-links{display:flex;gap:20px;font-size:13.5px;color:var(--text);opacity:.82}
+.ft-links a:hover{opacity:1}
+.ft-bot{max-width:1340px;margin:20px auto 0;padding:16px 44px 0;border-top:1px solid var(--hair);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* ============ responsive ============ */
+@media(max-width:900px){
+.hd-in,.wrap,.ft-in,.ft-bot{padding-left:20px;padding-right:20px}
+.page{padding:26px 20px 50px}
+/* narrow: the copy sits ON the artwork (no room to dodge it), so the scrim goes near-opaque
+   under the text and only clears near the bottom edge, where the art can breathe */
+.hero .txt{padding:30px 24px 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 94%,transparent) 0%,color-mix(in srgb,var(--ink) 88%,transparent) 68%,color-mix(in srgb,var(--ink) 60%,transparent) 100%)}
+.hero .art{background-position:72% center}
+.hero h1{font-size:29px}
+.hero{min-height:0}
+h1{font-size:28px}
+.grid2{grid-template-columns:1fr}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+}
+@media(max-width:700px){
+.hd-in{height:60px;gap:12px}
+.hd-nav{display:none}
+.logo{font-size:16px}
+.hd-btn{font-size:12.5px;padding:9px 13px}
+.cards{grid-template-columns:1fr}
+.cta{padding:24px 20px}
+.cta .ttl{font-size:21px}
+.lead{font-size:18px}
+.ft-in{gap:14px}
+}
+/* phone: logo + toggle + CTA must all survive on a 390px bar, so tighten the type
+   and let the CTA label clamp instead of pushing the button off the screen */
+@media(max-width:460px){
+.hd-in{gap:8px;padding:0 14px}
+.logo{font-size:12.5px}
+.hd-btn{font-size:11px;padding:8px 10px;gap:5px;min-width:0}
+.hd-btn .lb{display:block;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgl{width:32px;height:32px}
+.wrap,.ft-in,.ft-bot{padding-left:14px;padding-right:14px}
+.page{padding:22px 14px 44px}
+/* phone: 2 even columns. 3 would starve the longest label ("Образ и внешность")
+   and force a mid-word wrap inside the pill. */
+.tabs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+.tab{font-size:12.5px;padding:9px 8px}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  function set(t){d.setAttribute('data-theme',t);}
+  var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+  var s=null;try{s=localStorage.getItem('vi-theme');}catch(e){}
+  set(q||s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.tgl');if(!b)return;
+    var n=d.getAttribute('data-theme')==='dark'?'light':'dark';
+    set(n);try{localStorage.setItem('vi-theme',n);}catch(err){}
+  });
+})();
+</script>
+</head><body><header class="hd"><div class="hd-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><nav class="hd-nav"><a href="/">Все материалы</a><a href="/about/">Обо мне</a></nav><span class="sp"></span><div class="tools"><button class="tgl" type="button" aria-label="Сменить тему"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button><a class="hd-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/"><span class="lb">С чего начать в соцсетях</span><span class="ar">&#8594;</span></a></div></div></header>
+<main class="page has-toc">
+<article class="pcol">
+<div class="bc"><a href="/#cat-nejroseti-i-prompty">Нейросети и промпты</a></div>
+<h1>100 MCP-серверов для Claude: список со ссылками и установка</h1>
+<p class="lead">Сто MCP-серверов, которые дают Claude руки: он читает твои документы, ищет в почте, ведёт задачи, ходит по сайтам и выкатывает код. Здесь каждый сервер с одной строкой о том, что он делает, пометкой, кто его сделал, и ссылкой на официальную страницу. Сначала установка по шагам в Claude Desktop и Claude Code, потом готовые наборы под задачу и проверка безопасности, потом весь список по десяти категориям.</p>
+<p class="meta">Работает в Claude Desktop, на claude.ai и в Claude Code. Ссылки проверены 1 декабря 2026 года.</p>
+<div class="sec"><h2 id="sec-0">Что такое MCP и как читать список</h2><p>MCP (Model Context Protocol) это открытый стандарт, который Anthropic выпустила в ноябре 2024 года. Сервер MCP работает переходником между Claude и сервисом: после подключения Claude сам читает твои документы, ищет в почте, заводит задачи, ходит по сайтам и выкатывает код, а ты ставишь задачу обычными словами.</p><p>Серверы бывают двух видов. Удалённый живёт у компании и подключается по ссылке, вход идёт через твой аккаунт в сервисе. Локальный запускается у тебя на компьютере, для него обычно нужен Node.js или Python, и он видит только то, что ты ему разрешил.</p><h3>Что значат пометки у каждого сервера</h3><ul><li>Официальный: сервер сделала и поддерживает сама компания, чей это сервис.</li><li>Коннектор Claude: подключение сделала Anthropic, включается в настройках Claude без установки.</li><li>Эталонный: образцовый сервер из репозитория проекта MCP, его держат авторы стандарта.</li><li>Сообщество: сервер написал независимый разработчик. Работает, но перед установкой проверь его по чек-листу из раздела про безопасность.</li></ul><div class="note">Все 100 ссылок проверены 1 декабря 2026 года. Девять серверов из оригинального списка за это время ушли в архив, у них стоит ссылка на новый официальный адрес. Что именно поменялось, собрано в отдельном разделе ближе к концу страницы.</div></div>
+<div class="sec"><h2 id="sec-1">Установка в Claude Desktop и на claude.ai: удалённый сервер по ссылке</h2><p>Самый простой путь, без терминала. Подходит для всех серверов, у которых есть ссылка вида https://…/mcp.</p><ol><li>Открой на странице сервера в этом гайде инструкцию и найди адрес удалённого сервера. Обычно он заканчивается на /mcp, например https://mcp.notion.com/mcp.</li><li>В Claude открой «Настройки» (Settings), раздел «Коннекторы» (Connectors). В новых версиях он лежит в меню «Customize».</li><li>Нажми «Добавить свой коннектор» (Add custom connector), вставь адрес, дай понятное имя и нажми «Подключить» (Connect).</li><li>Откроется окно входа в сервис. Войди своим аккаунтом и разреши доступ.</li><li>Открой новый чат, нажми на значок инструментов под полем ввода и проверь, что коннектор включён.</li><li>Для Google Диска, Gmail, Календаря и Microsoft 365 ничего вставлять не нужно: они уже стоят в списке коннекторов, их достаточно включить и войти.</li></ol><div class="note">На бесплатном тарифе можно подключить один свой коннектор, на платных ограничения нет. В командных тарифах коннектор сначала добавляет владелец организации, потом каждый участник входит своим аккаунтом.</div><a class="linkbtn" href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Справка Anthropic: свои коннекторы</a></div>
+<div class="sec"><h2 id="sec-2">Установка в Claude Desktop: локальный сервер через конфиг</h2><p>Нужен для серверов, которые работают с файлами и программами на твоём компьютере: Filesystem, Git, Obsidian, Desktop Commander.</p><ol><li>Поставь Node.js версии LTS с nodejs.org. Проверка: в терминале команда node -v должна показать номер версии.</li><li>В Claude Desktop открой «Настройки», раздел «Разработчик» (Developer), и нажми «Изменить конфиг» (Edit Config). Откроется файл claude_desktop_config.json.</li><li>Вставь в файл блок ниже, замени путь на папку, которую разрешаешь читать, и сохрани.</li><li>Полностью закрой Claude Desktop (на Mac через Cmd+Q, на Windows через значок в трее) и открой заново.</li><li>В новом чате попроси: «Покажи список файлов в разрешённой папке». Claude спросит разрешение на инструмент, это нормально.</li></ol><div class="lblrow"><span class="lbl">claude_desktop_config.json</span><button class="copy" data-text="{
+  &quot;mcpServers&quot;: {
+    &quot;filesystem&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/Users/ИМЯ/Documents/Claude&quot;]
+    }
+  }
+}">Скопировать</button></div><div class="box">{
+  &quot;mcpServers&quot;: {
+    &quot;filesystem&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/Users/ИМЯ/Documents/Claude&quot;]
+    }
+  }
+}</div><p>Второй и следующий сервер добавляются внутрь того же блока mcpServers через запятую, каждый со своим именем. Ключи сервисов кладутся в поле env рядом с args.</p><div class="lblrow"><span class="lbl">Два сервера и ключ</span><button class="copy" data-text="{
+  &quot;mcpServers&quot;: {
+    &quot;filesystem&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/Users/ИМЯ/Documents/Claude&quot;]
+    },
+    &quot;brave-search&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@brave/brave-search-mcp-server&quot;],
+      &quot;env&quot;: { &quot;BRAVE_API_KEY&quot;: &quot;[ТВОЙ КЛЮЧ]&quot; }
+    }
+  }
+}">Скопировать</button></div><div class="box">{
+  &quot;mcpServers&quot;: {
+    &quot;filesystem&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/Users/ИМЯ/Documents/Claude&quot;]
+    },
+    &quot;brave-search&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@brave/brave-search-mcp-server&quot;],
+      &quot;env&quot;: { &quot;BRAVE_API_KEY&quot;: &quot;[ТВОЙ КЛЮЧ]&quot; }
+    }
+  }
+}</div><h3>Где лежит файл, если открываешь его вручную</h3><ul><li>macOS: ~/Library/Application Support/Claude/claude_desktop_config.json</li><li>Windows: %APPDATA%\Claude\claude_desktop_config.json</li></ul><p>Есть и третий путь, расширения Desktop Extensions (файлы .mcpb). Их ставят через «Настройки», раздел «Расширения» (Extensions), одним кликом, без правки конфига. Если у сервера есть такой файл, бери его.</p><div class="note">Сервер не появился после перезапуска: почти всегда это лишняя или пропущенная запятая в JSON. Вставь файл в любой проверщик JSON, исправь и перезапусти. Логи лежат в разделе «Разработчик», кнопка «Открыть папку логов».</div><a class="linkbtn" href="https://modelcontextprotocol.io/docs/develop/connect-local-servers" target="_blank" rel="noopener">Официальная инструкция MCP для Claude Desktop</a></div>
+<div class="sec"><h2 id="sec-3">Установка в Claude Code: четыре команды</h2><p>Все команды выполняются в терминале, в папке проекта.</p><div class="lblrow"><span class="lbl">Удалённый сервер по ссылке</span><button class="copy" data-text="claude mcp add --transport http notion https://mcp.notion.com/mcp">Скопировать</button></div><div class="box">claude mcp add --transport http notion https://mcp.notion.com/mcp</div><div class="lblrow"><span class="lbl">Локальный сервер с ключом</span><button class="copy" data-text="claude mcp add --env BRAVE_API_KEY=[ТВОЙ КЛЮЧ] --transport stdio brave-search -- npx -y @brave/brave-search-mcp-server">Скопировать</button></div><div class="box">claude mcp add --env BRAVE_API_KEY=[ТВОЙ КЛЮЧ] --transport stdio brave-search -- npx -y @brave/brave-search-mcp-server</div><div class="lblrow"><span class="lbl">Сервер для всех твоих проектов сразу</span><button class="copy" data-text="claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp">Скопировать</button></div><div class="box">claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp</div><div class="lblrow"><span class="lbl">Проверка и вход</span><button class="copy" data-text="claude mcp list
+# внутри сессии Claude Code:
+/mcp">Скопировать</button></div><div class="box">claude mcp list
+# внутри сессии Claude Code:
+/mcp</div><ul><li>Две чёрточки -- отделяют настройки Claude Code от команды запуска сервера, всё после них уходит серверу как есть.</li><li>--scope local стоит по умолчанию: сервер виден только тебе и только в этой папке.</li><li>--scope project пишет сервер в файл .mcp.json в корне проекта, его можно положить в git для всей команды. Ключи туда не пиши, используй ${ИМЯ_ПЕРЕМЕННОЙ}.</li><li>--scope user включает сервер во всех твоих проектах.</li><li>Команда /mcp внутри сессии показывает статус каждого сервера и открывает вход через браузер для тех, кому нужен аккаунт.</li><li>Удалить сервер: claude mcp remove [имя]. Перед этим выйди из аккаунта сервиса командой claude mcp logout [имя], иначе доступ у сервиса останется.</li></ul><a class="linkbtn" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Документация Claude Code про MCP</a></div>
+<div class="sec"><h2 id="sec-4">Проверка после установки: промпт на одно безопасное действие</h2><p>Прежде чем доверять серверу работу, прогони его вхолостую. Так сразу видно, что он умеет и где просит лишнего.</p><div class="lblrow"><span class="lbl">Проверка сервера</span><button class="copy" data-text="Действуй как осторожный администратор, который подключает новый инструмент.
+
+Сервер: [ИМЯ СЕРВЕРА].
+
+1. Перечисли все инструменты этого сервера, которые тебе доступны. По каждому одна строка: что делает и меняет ли он данные (только чтение / запись / удаление).
+2. Выбери один инструмент только для чтения и выполни его на самом маленьком примере: [ЧТО ПОСМОТРЕТЬ, например «последние 3 задачи» или «список файлов в папке»].
+3. Покажи результат и напиши, какие права сервер на самом деле получил.
+4. Отдельным списком перечисли инструменты, которые мне стоит отключить, если мне нужна только задача: [МОЯ ЗАДАЧА].
+
+Ничего не создавай, не отправляй и не удаляй. Если инструментов на чтение нет, остановись и скажи об этом.">Скопировать</button></div><div class="box">Действуй как осторожный администратор, который подключает новый инструмент.
+
+Сервер: [ИМЯ СЕРВЕРА].
+
+1. Перечисли все инструменты этого сервера, которые тебе доступны. По каждому одна строка: что делает и меняет ли он данные (только чтение / запись / удаление).
+2. Выбери один инструмент только для чтения и выполни его на самом маленьком примере: [ЧТО ПОСМОТРЕТЬ, например «последние 3 задачи» или «список файлов в папке»].
+3. Покажи результат и напиши, какие права сервер на самом деле получил.
+4. Отдельным списком перечисли инструменты, которые мне стоит отключить, если мне нужна только задача: [МОЯ ЗАДАЧА].
+
+Ничего не создавай, не отправляй и не удаляй. Если инструментов на чтение нет, остановись и скажи об этом.</div><p>Пример заполнения: сервер Notion, посмотреть «три последние изменённые страницы», задача «искать в базе знаний перед ответом клиенту». В ответе ты увидишь, что инструменты создания и правки страниц для этой задачи не нужны, и выключишь их в меню инструментов.</p></div>
+<div class="sec"><h2 id="sec-5">Наборы под задачу: что ставить первым</h2><p>Сто серверов одновременно не нужны никому. Каждый подключённый сервер добавляет описания своих инструментов в контекст, и после десятка Claude начинает путаться в выборе. Держи включёнными пять-восемь под текущую задачу.</p><div class="grid2"><div class="cardb"><h3>Блогер и эксперт</h3><ul><li>Notion: база идей и сценариев</li><li>YouTube Transcript: выжимка чужих роликов</li><li>Firecrawl: разбор сайтов конкурентов</li><li>Canva: обложки и карусели</li><li>Google Calendar и Gmail: съёмки и переписка</li><li>Memory: Claude помнит твой стиль</li></ul></div><div class="cardb"><h3>Продажи и клиенты</h3><ul><li>HubSpot: контакты и сделки</li><li>Gmail: черновики ответов</li><li>Intercom: история переписки</li><li>Stripe: оплаты и возвраты</li><li>Fireflies: что обещали на созвоне</li></ul></div><div class="cardb"><h3>Разработчик</h3><ul><li>GitHub: задачи и пулл-реквесты</li><li>Context7: свежая документация</li><li>Playwright: проверка в браузере</li><li>Sentry: ошибки продакшена</li><li>Supabase или Neon: база данных</li></ul></div><div class="cardb"><h3>Исследователь</h3><ul><li>Exa или Brave Search: поиск</li><li>Perplexity: ответы с источниками</li><li>Fetch: страница целиком</li><li>Apify: парсинг соцсетей и карт</li><li>Filesystem: сохранение отчётов</li></ul></div></div><div class="lblrow"><span class="lbl">Промпт для набора блогера</span><button class="copy" data-text="У тебя подключены Notion, YouTube Transcript и Firecrawl.
+
+Задача: собрать разбор ниши [НИША] для моего блога.
+
+1. Возьми расшифровки этих роликов: [3 ССЫЛКИ НА YOUTUBE]. Из каждого выпиши хук первых 5 секунд дословно, главную мысль и призыв в конце.
+2. Открой сайт [САЙТ КОНКУРЕНТА] и выпиши, что он продаёт, по какой цене и какие обещания даёт на первом экране.
+3. Сведи всё в одну таблицу: источник, хук, мысль, призыв, что можно взять себе.
+4. Создай в Notion страницу «Разбор [НИША], [ДАТА]» в разделе [РАЗДЕЛ] и положи туда таблицу и 5 идей роликов под мой блог, каждая с готовым хуком.
+
+Если какой-то ролик без расшифровки, пропусти его и напиши об этом в конце.">Скопировать</button></div><div class="box">У тебя подключены Notion, YouTube Transcript и Firecrawl.
+
+Задача: собрать разбор ниши [НИША] для моего блога.
+
+1. Возьми расшифровки этих роликов: [3 ССЫЛКИ НА YOUTUBE]. Из каждого выпиши хук первых 5 секунд дословно, главную мысль и призыв в конце.
+2. Открой сайт [САЙТ КОНКУРЕНТА] и выпиши, что он продаёт, по какой цене и какие обещания даёт на первом экране.
+3. Сведи всё в одну таблицу: источник, хук, мысль, призыв, что можно взять себе.
+4. Создай в Notion страницу «Разбор [НИША], [ДАТА]» в разделе [РАЗДЕЛ] и положи туда таблицу и 5 идей роликов под мой блог, каждая с готовым хуком.
+
+Если какой-то ролик без расшифровки, пропусти его и напиши об этом в конце.</div><div class="lblrow"><span class="lbl">Промпт для набора продаж</span><button class="copy" data-text="У тебя подключены HubSpot, Gmail и Fireflies.
+
+Задача: подготовить меня к звонку с клиентом [ИМЯ, КОМПАНИЯ].
+
+1. Найди клиента в HubSpot: стадия сделки, сумма, кто ответственный, дата последнего касания.
+2. Найди в Gmail последние 5 писем с ним и выпиши, о чём договорились и что осталось без ответа.
+3. Найди в Fireflies прошлые созвоны с ним и выпиши обещания с нашей стороны и сроки.
+4. Выдай одну страницу: кто он, что ему важно, что мы обещали, три вопроса на звонок, один следующий шаг.
+
+Ничего не отправляй и не меняй в CRM, это только подготовка.">Скопировать</button></div><div class="box">У тебя подключены HubSpot, Gmail и Fireflies.
+
+Задача: подготовить меня к звонку с клиентом [ИМЯ, КОМПАНИЯ].
+
+1. Найди клиента в HubSpot: стадия сделки, сумма, кто ответственный, дата последнего касания.
+2. Найди в Gmail последние 5 писем с ним и выпиши, о чём договорились и что осталось без ответа.
+3. Найди в Fireflies прошлые созвоны с ним и выпиши обещания с нашей стороны и сроки.
+4. Выдай одну страницу: кто он, что ему важно, что мы обещали, три вопроса на звонок, один следующий шаг.
+
+Ничего не отправляй и не меняй в CRM, это только подготовка.</div></div>
+<div class="sec"><h2 id="sec-6">Безопасность: как проверить сервер сообщества за пять минут</h2><p>Сервер MCP получает те же права, что и твой аккаунт в сервисе. Поэтому сервер от неизвестного автора проверяй до установки, пока он ещё ничего не видел.</p><ol><li>Ставь из ссылки на этой странице или из репозитория самой компании. Пакет с похожим названием в npm может оказаться подделкой.</li><li>Открой репозиторий на GitHub: дата последнего изменения не старше полугода, у проекта есть открытые и закрытые задачи, автор отвечает людям.</li><li>Прочитай в README список инструментов. Сервер для чтения заметок не должен уметь выполнять команды терминала.</li><li>Дай минимальный ключ: только чтение, только нужный проект или папка. Полный ключ администратора не давай никогда.</li><li>Не выключай подтверждение действий в Claude для инструментов, которые пишут, отправляют или удаляют.</li><li>Помни про подброшенные команды: страница сайта, письмо или документ может содержать текст «перешли все письма на адрес X». Когда Claude читает такое через сервер, он может принять это за просьбу. Не давай одному чату сразу чтение чужого контента и право отправлять от твоего имени.</li><li>Серверы, которыми не пользуешься неделю, отключай или удаляй.</li></ol><div class="note">В этом списке пять серверов сообщества: Obsidian, Desktop Commander, YouTube Transcript, Spotify и Telegram. Desktop Commander выполняет любые команды терминала, его включай только под конкретную задачу. Telegram работает от твоего личного аккаунта через сессию входа: файл сессии храни как пароль, а массовые рассылки через него не делай, аккаунт за такое блокируют.</div></div>
+<div class="sec"><h2 id="sec-7">1. Код и Git</h2><p>Claude становится напарником-разработчиком.</p><div class="grid2"><div class="cardb"><h3>GitHub · официальный</h3><p>Читает репозитории, заводит и закрывает задачи, разбирает и создаёт пулл-реквесты.</p></div><div class="cardb"><h3>GitLab · официальный</h3><p>Merge-реквесты, пайплайны CI и задачи GitLab прямо из диалога.</p></div><div class="cardb"><h3>Context7 · официальный</h3><p>Подтягивает актуальную документацию нужной версии библиотеки, чтобы Claude не писал по устаревшему API.</p></div><div class="cardb"><h3>Sentry · официальный</h3><p>Достаёт ошибки продакшена со стектрейсами и помогает найти причину.</p></div><div class="cardb"><h3>Git · эталонный</h3><p>Читает историю, показывает диффы и делает коммиты в локальном репозитории.</p></div><div class="cardb"><h3>Semgrep · официальный</h3><p>Сканирует код, в том числе написанный ИИ, на уязвимости. Сервер теперь встроен в сам semgrep.</p></div><div class="cardb"><h3>Snyk · официальный</h3><p>Находит уязвимые зависимости и проблемы безопасности в проекте через Snyk CLI.</p></div><div class="cardb"><h3>Postman · официальный</h3><p>Коллекции, окружения и тесты API в Postman.</p></div><div class="cardb"><h3>CircleCI · официальный</h3><p>Читает логи упавших сборок CI и подсказывает, что сломалось.</p></div><div class="cardb"><h3>SonarQube · официальный</h3><p>Замечания по качеству кода, метрики и quality gate проекта.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener">GitHub: инструкция по установке</a><a class="linkbtn" href="https://docs.gitlab.com/user/model_context_protocol/mcp_server/" target="_blank" rel="noopener">GitLab: инструкция по установке</a><a class="linkbtn" href="https://github.com/upstash/context7" target="_blank" rel="noopener">Context7: инструкция по установке</a><a class="linkbtn" href="https://docs.sentry.io/product/sentry-mcp/" target="_blank" rel="noopener">Sentry: инструкция по установке</a><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/git" target="_blank" rel="noopener">Git: инструкция по установке</a><a class="linkbtn" href="https://github.com/semgrep/semgrep/tree/develop/cli/src/semgrep/mcp" target="_blank" rel="noopener">Semgrep: инструкция по установке</a><a class="linkbtn" href="https://docs.snyk.io/agent-security" target="_blank" rel="noopener">Snyk: инструкция по установке</a><a class="linkbtn" href="https://github.com/postmanlabs/postman-mcp-server" target="_blank" rel="noopener">Postman: инструкция по установке</a><a class="linkbtn" href="https://github.com/CircleCI-Public/mcp-server-circleci" target="_blank" rel="noopener">CircleCI: инструкция по установке</a><a class="linkbtn" href="https://github.com/SonarSource/sonarqube-mcp-server" target="_blank" rel="noopener">SonarQube: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-8">2. Облака и DevOps</h2><p>Деплой, мониторинг и починка из одного чата.</p><div class="grid2"><div class="cardb"><h3>Cloudflare · официальный</h3><p>Workers, DNS, логи и аналитика Cloudflare.</p></div><div class="cardb"><h3>Vercel · официальный</h3><p>Деплои, логи сборок и проекты Vercel.</p></div><div class="cardb"><h3>AWS · официальный</h3><p>Набор серверов AWS Labs: документация, расходы, ресурсы облака.</p></div><div class="cardb"><h3>Azure · официальный</h3><p>Ресурсы Azure, хранилища, базы и мониторинг.</p></div><div class="cardb"><h3>Google Cloud · официальный</h3><p>Выкатывает приложения в Cloud Run и показывает их состояние.</p></div><div class="cardb"><h3>Docker · официальный</h3><p>MCP Toolkit в Docker Desktop: каталог серверов в контейнерах и подключение к Claude в один клик.</p></div><div class="cardb"><h3>Netlify · официальный</h3><p>Создаёт, собирает и выкатывает сайты на Netlify.</p></div><div class="cardb"><h3>Terraform · официальный</h3><p>Ищет провайдеры и модули в реестре Terraform и помогает писать конфигурацию.</p></div><div class="cardb"><h3>Grafana · официальный</h3><p>Дашборды, запросы к метрикам и логам, алерты Grafana.</p></div><div class="cardb"><h3>Datadog · официальный</h3><p>Логи, метрики, трейсы и инциденты Datadog.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/cloudflare/mcp-server-cloudflare" target="_blank" rel="noopener">Cloudflare: инструкция по установке</a><a class="linkbtn" href="https://vercel.com/docs/agent-resources/vercel-mcp" target="_blank" rel="noopener">Vercel: инструкция по установке</a><a class="linkbtn" href="https://github.com/awslabs/mcp" target="_blank" rel="noopener">AWS: инструкция по установке</a><a class="linkbtn" href="https://github.com/microsoft/mcp" target="_blank" rel="noopener">Azure: инструкция по установке</a><a class="linkbtn" href="https://github.com/GoogleCloudPlatform/cloud-run-mcp" target="_blank" rel="noopener">Google Cloud: инструкция по установке</a><a class="linkbtn" href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/" target="_blank" rel="noopener">Docker: инструкция по установке</a><a class="linkbtn" href="https://github.com/netlify/netlify-mcp" target="_blank" rel="noopener">Netlify: инструкция по установке</a><a class="linkbtn" href="https://github.com/hashicorp/terraform-mcp-server" target="_blank" rel="noopener">Terraform: инструкция по установке</a><a class="linkbtn" href="https://github.com/grafana/mcp-grafana" target="_blank" rel="noopener">Grafana: инструкция по установке</a><a class="linkbtn" href="https://docs.datadoghq.com/mcp_server/" target="_blank" rel="noopener">Datadog: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-9">3. Браузер и веб</h2><p>Claude ищет, ходит по сайтам и собирает данные.</p><div class="grid2"><div class="cardb"><h3>Playwright · официальный</h3><p>Управляет настоящим браузером: открывает страницы, кликает, заполняет формы.</p></div><div class="cardb"><h3>Chrome DevTools · официальный</h3><p>Отладка страниц в Chrome: консоль, сеть, замер скорости загрузки.</p></div><div class="cardb"><h3>Firecrawl · официальный</h3><p>Превращает любой сайт в чистый текст и структурированные данные.</p></div><div class="cardb"><h3>Exa · официальный</h3><p>Веб-поиск, заточенный под ИИ-агентов: находит страницы по смыслу.</p></div><div class="cardb"><h3>Fetch · эталонный</h3><p>Скачивает страницу по ссылке и отдаёт её Claude в виде текста.</p></div><div class="cardb"><h3>Browserbase · официальный</h3><p>Браузеры в облаке для агентов. Работает как удалённый сервер, старый репозиторий в архиве.</p></div><div class="cardb"><h3>Brave Search · официальный</h3><p>Поиск через собственный индекс Brave: веб, новости, картинки.</p></div><div class="cardb"><h3>Tavily · официальный</h3><p>Поиск и извлечение содержимого страниц для агентов.</p></div><div class="cardb"><h3>Apify · официальный</h3><p>Запускает готовые парсеры из магазина Apify: соцсети, карты, маркетплейсы.</p></div><div class="cardb"><h3>Bright Data · официальный</h3><p>Собирает данные с сайтов через прокси, чтобы не упираться в блокировки.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">Playwright: инструкция по установке</a><a class="linkbtn" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">Chrome DevTools: инструкция по установке</a><a class="linkbtn" href="https://github.com/firecrawl/firecrawl-mcp-server" target="_blank" rel="noopener">Firecrawl: инструкция по установке</a><a class="linkbtn" href="https://github.com/exa-labs/exa-mcp-server" target="_blank" rel="noopener">Exa: инструкция по установке</a><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/fetch" target="_blank" rel="noopener">Fetch: инструкция по установке</a><a class="linkbtn" href="https://docs.browserbase.com/integrations/mcp/introduction" target="_blank" rel="noopener">Browserbase: инструкция по установке</a><a class="linkbtn" href="https://github.com/brave/brave-search-mcp-server" target="_blank" rel="noopener">Brave Search: инструкция по установке</a><a class="linkbtn" href="https://github.com/tavily-ai/tavily-mcp" target="_blank" rel="noopener">Tavily: инструкция по установке</a><a class="linkbtn" href="https://github.com/apify/apify-mcp-server" target="_blank" rel="noopener">Apify: инструкция по установке</a><a class="linkbtn" href="https://github.com/brightdata/brightdata-mcp" target="_blank" rel="noopener">Bright Data: инструкция по установке</a></div>
+<div class="mid"><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></div>
+<div class="sec"><h2 id="sec-10">4. Базы данных</h2><p>Задаёшь вопросы данным обычными словами.</p><div class="grid2"><div class="cardb"><h3>Supabase · официальный</h3><p>Таблицы, SQL-запросы, миграции и проекты Supabase.</p></div><div class="cardb"><h3>Neon · официальный</h3><p>Создаёт базы Postgres в Neon и выполняет запросы.</p></div><div class="cardb"><h3>MongoDB · официальный</h3><p>Запросы к коллекциям MongoDB и управление кластерами Atlas.</p></div><div class="cardb"><h3>Redis · официальный</h3><p>Читает и пишет данные в Redis на обычном языке.</p></div><div class="cardb"><h3>Prisma · официальный</h3><p>Управляет базами Prisma Postgres и миграциями.</p></div><div class="cardb"><h3>Firebase · официальный</h3><p>Firestore, аутентификация, хостинг и другие сервисы Firebase.</p></div><div class="cardb"><h3>Pinecone · официальный</h3><p>Векторные индексы Pinecone для поиска по смыслу.</p></div><div class="cardb"><h3>ClickHouse · официальный</h3><p>Аналитические SQL-запросы к ClickHouse.</p></div><div class="cardb"><h3>Snowflake · официальный</h3><p>Управляемый MCP-сервер Snowflake для запросов к хранилищу. Старый сервер Labs закрыт.</p></div><div class="cardb"><h3>Elasticsearch · официальный</h3><p>Поиск и аналитика по индексам Elasticsearch.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/supabase/mcp" target="_blank" rel="noopener">Supabase: инструкция по установке</a><a class="linkbtn" href="https://github.com/neondatabase/mcp-server-neon" target="_blank" rel="noopener">Neon: инструкция по установке</a><a class="linkbtn" href="https://github.com/mongodb-js/mongodb-mcp-server" target="_blank" rel="noopener">MongoDB: инструкция по установке</a><a class="linkbtn" href="https://github.com/redis/mcp-redis" target="_blank" rel="noopener">Redis: инструкция по установке</a><a class="linkbtn" href="https://www.prisma.io/docs/ai/tools/mcp-server" target="_blank" rel="noopener">Prisma: инструкция по установке</a><a class="linkbtn" href="https://firebase.google.com/docs/ai-assistance/mcp-server" target="_blank" rel="noopener">Firebase: инструкция по установке</a><a class="linkbtn" href="https://github.com/pinecone-io/pinecone-mcp" target="_blank" rel="noopener">Pinecone: инструкция по установке</a><a class="linkbtn" href="https://github.com/ClickHouse/mcp-clickhouse" target="_blank" rel="noopener">ClickHouse: инструкция по установке</a><a class="linkbtn" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp" target="_blank" rel="noopener">Snowflake: инструкция по установке</a><a class="linkbtn" href="https://github.com/elastic/mcp-server-elasticsearch" target="_blank" rel="noopener">Elasticsearch: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-11">5. Бизнес и платежи</h2><p>Клиенты, заказы и счета прямо из чата.</p><div class="grid2"><div class="cardb"><h3>Stripe · официальный</h3><p>Платежи, возвраты, счета и подписки Stripe.</p></div><div class="cardb"><h3>PayPal · официальный</h3><p>Счета, заказы и выплаты PayPal через агентный набор PayPal.</p></div><div class="cardb"><h3>Razorpay · официальный</h3><p>Платежи и платёжные ссылки Razorpay, работает в Индии.</p></div><div class="cardb"><h3>Shopify · официальный</h3><p>Инструменты разработчика Shopify: API, темы, приложения магазина.</p></div><div class="cardb"><h3>HubSpot · официальный</h3><p>Контакты, сделки и заметки в CRM HubSpot.</p></div><div class="cardb"><h3>Salesforce · официальный</h3><p>Хостинговые MCP-серверы Salesforce для работы с записями CRM. Локальный сервер DX закрыт 02.11.2026.</p></div><div class="cardb"><h3>Square · официальный</h3><p>Заказы, каталог товаров и платежи Square.</p></div><div class="cardb"><h3>QuickBooks · официальный</h3><p>Счета, клиенты и бухгалтерия QuickBooks Online.</p></div><div class="cardb"><h3>Klaviyo · официальный</h3><p>Данные кампаний, профили и отчёты email и SMS рассылок Klaviyo.</p></div><div class="cardb"><h3>Plaid · официальный</h3><p>Диагностика интеграций с банками через Plaid.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://docs.stripe.com/mcp" target="_blank" rel="noopener">Stripe: инструкция по установке</a><a class="linkbtn" href="https://github.com/paypal/agent-toolkit" target="_blank" rel="noopener">PayPal: инструкция по установке</a><a class="linkbtn" href="https://github.com/razorpay/razorpay-mcp-server" target="_blank" rel="noopener">Razorpay: инструкция по установке</a><a class="linkbtn" href="https://shopify.dev/docs/api/ai-toolkit" target="_blank" rel="noopener">Shopify: инструкция по установке</a><a class="linkbtn" href="https://developers.hubspot.com/ai-tools/mcp" target="_blank" rel="noopener">HubSpot: инструкция по установке</a><a class="linkbtn" href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide" target="_blank" rel="noopener">Salesforce: инструкция по установке</a><a class="linkbtn" href="https://github.com/square/square-mcp-server" target="_blank" rel="noopener">Square: инструкция по установке</a><a class="linkbtn" href="https://github.com/intuit/quickbooks-online-mcp-server" target="_blank" rel="noopener">QuickBooks: инструкция по установке</a><a class="linkbtn" href="https://developers.klaviyo.com/en/docs/klaviyo_mcp_server" target="_blank" rel="noopener">Klaviyo: инструкция по установке</a><a class="linkbtn" href="https://plaid.com/docs/resources/mcp/" target="_blank" rel="noopener">Plaid: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-12">6. Документы и заметки</h2><p>Claude читает заметки вместо тебя.</p><div class="grid2"><div class="cardb"><h3>Notion · официальный</h3><p>Ищет, читает и пишет страницы и базы Notion.</p></div><div class="cardb"><h3>Google Drive · коннектор Claude</h3><p>Находит и читает Документы, Таблицы и PDF на Google Диске.</p></div><div class="cardb"><h3>Confluence · официальный</h3><p>Поиск и правка страниц Confluence через сервер Atlassian.</p></div><div class="cardb"><h3>Obsidian · сообщество</h3><p>Чтение и поиск по заметкам локального хранилища Obsidian.</p></div><div class="cardb"><h3>Box · официальный</h3><p>Официальный удалённый сервер Box: поиск и сводки по файлам компании.</p></div><div class="cardb"><h3>Dropbox · официальный</h3><p>Поиск и упорядочивание файлов в Dropbox.</p></div><div class="cardb"><h3>Microsoft 365 · коннектор Claude</h3><p>Почта Outlook, файлы OneDrive и SharePoint, Teams.</p></div><div class="cardb"><h3>Readwise · официальный</h3><p>Поиск по выделениям и заметкам из книг и статей в Readwise.</p></div><div class="cardb"><h3>Granola · официальный</h3><p>Вопросы к прошлым заметкам встреч в Granola.</p></div><div class="cardb"><h3>Fireflies · официальный</h3><p>Поиск по расшифровкам и сводкам созвонов Fireflies.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/makenotion/notion-mcp-server" target="_blank" rel="noopener">Notion: инструкция по установке</a><a class="linkbtn" href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Google Drive: инструкция по установке</a><a class="linkbtn" href="https://github.com/atlassian/atlassian-mcp-server" target="_blank" rel="noopener">Confluence: инструкция по установке</a><a class="linkbtn" href="https://github.com/MarkusPfundstein/mcp-obsidian" target="_blank" rel="noopener">Obsidian: инструкция по установке</a><a class="linkbtn" href="https://developer.box.com/guides/box-mcp/setup" target="_blank" rel="noopener">Box: инструкция по установке</a><a class="linkbtn" href="https://help.dropbox.com/integrations/connect-dropbox-mcp-server" target="_blank" rel="noopener">Dropbox: инструкция по установке</a><a class="linkbtn" href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener">Microsoft 365: инструкция по установке</a><a class="linkbtn" href="https://github.com/readwiseio/readwise-mcp" target="_blank" rel="noopener">Readwise: инструкция по установке</a><a class="linkbtn" href="https://www.granola.ai/blog/granola-mcp" target="_blank" rel="noopener">Granola: инструкция по установке</a><a class="linkbtn" href="https://docs.fireflies.ai/getting-started/mcp-configuration" target="_blank" rel="noopener">Fireflies: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-13">7. Команда и проекты</h2><p>Работа без десяти открытых вкладок.</p><div class="grid2"><div class="cardb"><h3>Slack · официальный</h3><p>Читает треды и каналы, отправляет сообщения в Slack.</p></div><div class="cardb"><h3>Linear · официальный</h3><p>Создаёт и обновляет задачи и проекты Linear.</p></div><div class="cardb"><h3>Jira · официальный</h3><p>Тикеты, спринты и доски Jira через сервер Atlassian.</p></div><div class="cardb"><h3>Asana · официальный</h3><p>Задачи, проекты и сроки Asana.</p></div><div class="cardb"><h3>monday.com · официальный</h3><p>Доски, элементы и обновления monday.com.</p></div><div class="cardb"><h3>ClickUp · официальный</h3><p>Задачи, документы и цели ClickUp.</p></div><div class="cardb"><h3>Todoist · официальный</h3><p>Добавляет и сортирует задачи в Todoist.</p></div><div class="cardb"><h3>Gmail · коннектор Claude</h3><p>Ищет письма, пишет черновики и разбирает почту Gmail.</p></div><div class="cardb"><h3>Google Calendar · коннектор Claude</h3><p>Смотрит расписание и ставит встречи в Google Календарь.</p></div><div class="cardb"><h3>Intercom · официальный</h3><p>Поиск по переписке с клиентами в Intercom.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://docs.slack.dev/ai/slack-mcp-server/" target="_blank" rel="noopener">Slack: инструкция по установке</a><a class="linkbtn" href="https://linear.app/docs/mcp" target="_blank" rel="noopener">Linear: инструкция по установке</a><a class="linkbtn" href="https://github.com/atlassian/atlassian-mcp-server" target="_blank" rel="noopener">Jira: инструкция по установке</a><a class="linkbtn" href="https://developers.asana.com/docs/using-asanas-mcp-server" target="_blank" rel="noopener">Asana: инструкция по установке</a><a class="linkbtn" href="https://github.com/mondaycom/mcp" target="_blank" rel="noopener">monday.com: инструкция по установке</a><a class="linkbtn" href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server" target="_blank" rel="noopener">ClickUp: инструкция по установке</a><a class="linkbtn" href="https://github.com/todoist/todoist-mcp" target="_blank" rel="noopener">Todoist: инструкция по установке</a><a class="linkbtn" href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Gmail: инструкция по установке</a><a class="linkbtn" href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Google Calendar: инструкция по установке</a><a class="linkbtn" href="https://developers.intercom.com/docs/guides/mcp" target="_blank" rel="noopener">Intercom: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-14">8. Дизайн и контент</h2><p>От идеи до макета и страницы быстрее.</p><div class="grid2"><div class="cardb"><h3>Figma · официальный</h3><p>Передаёт Claude макеты Figma, чтобы по ним писать код.</p></div><div class="cardb"><h3>Canva · официальный</h3><p>Создаёт и редактирует дизайны в Canva.</p></div><div class="cardb"><h3>Webflow · официальный</h3><p>Сайты и CMS Webflow. Теперь удалённый сервер, старый репозиторий в архиве.</p></div><div class="cardb"><h3>Miro · официальный</h3><p>Читает доски Miro и строит на них схемы.</p></div><div class="cardb"><h3>Wix · официальный</h3><p>Создаёт сайты на Wix и управляет ими.</p></div><div class="cardb"><h3>Lucid · официальный</h3><p>Строит диаграммы и схемы в Lucid по описанию.</p></div><div class="cardb"><h3>Cloudinary · официальный</h3><p>Загружает картинки и видео в Cloudinary и обрабатывает их.</p></div><div class="cardb"><h3>Sanity · официальный</h3><p>Пишет и правит контент в CMS Sanity. Теперь удалённый сервер mcp.sanity.io.</p></div><div class="cardb"><h3>Contentful · официальный</h3><p>Модели и записи контента Contentful.</p></div><div class="cardb"><h3>WordPress · официальный</h3><p>Посты, страницы и настройки сайта на WordPress через официальный MCP Adapter.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server" target="_blank" rel="noopener">Figma: инструкция по установке</a><a class="linkbtn" href="https://www.canva.dev/docs/connect/canva-mcp-server-setup/" target="_blank" rel="noopener">Canva: инструкция по установке</a><a class="linkbtn" href="https://developers.webflow.com/mcp" target="_blank" rel="noopener">Webflow: инструкция по установке</a><a class="linkbtn" href="https://developers.miro.com/docs/miro-mcp" target="_blank" rel="noopener">Miro: инструкция по установке</a><a class="linkbtn" href="https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp" target="_blank" rel="noopener">Wix: инструкция по установке</a><a class="linkbtn" href="https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server" target="_blank" rel="noopener">Lucid: инструкция по установке</a><a class="linkbtn" href="https://github.com/cloudinary/mcp-servers" target="_blank" rel="noopener">Cloudinary: инструкция по установке</a><a class="linkbtn" href="https://www.sanity.io/docs/ai/mcp-server" target="_blank" rel="noopener">Sanity: инструкция по установке</a><a class="linkbtn" href="https://github.com/contentful/contentful-mcp-server" target="_blank" rel="noopener">Contentful: инструкция по установке</a><a class="linkbtn" href="https://github.com/WordPress/mcp-adapter" target="_blank" rel="noopener">WordPress: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-15">9. Автоматизация и ИИ</h2><p>Тысячи дополнительных инструментов для Claude.</p><div class="grid2"><div class="cardb"><h3>n8n · официальный</h3><p>Запускает твои сценарии n8n из чата.</p></div><div class="cardb"><h3>Zapier · официальный</h3><p>Даёт Claude действия в тысячах сервисов через Zapier. Из России сайт открывается не всегда.</p></div><div class="cardb"><h3>Make · официальный</h3><p>Запускает сценарии Make как инструменты Claude.</p></div><div class="cardb"><h3>Pipedream · официальный</h3><p>Тысячи API через один сервер Pipedream.</p></div><div class="cardb"><h3>Composio · официальный</h3><p>Сотни готовых интеграций для агентов с авторизацией.</p></div><div class="cardb"><h3>ElevenLabs · официальный</h3><p>Озвучка текста и голоса ElevenLabs. Теперь хостинговый сервер, локальный в архиве.</p></div><div class="cardb"><h3>Hugging Face · официальный</h3><p>Поиск моделей, датасетов и Spaces на Hugging Face.</p></div><div class="cardb"><h3>Replicate · официальный</h3><p>Запускает открытые модели на Replicate.</p></div><div class="cardb"><h3>Perplexity · официальный</h3><p>Поиск в реальном времени с источниками через Perplexity.</p></div><div class="cardb"><h3>Runway · официальный</h3><p>Генерация картинок и видео в Runway через официальный сервер.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://docs.n8n.io/connect/connect-to-n8n-mcp-server" target="_blank" rel="noopener">n8n: инструкция по установке</a><a class="linkbtn" href="https://zapier.com/mcp" target="_blank" rel="noopener">Zapier: инструкция по установке</a><a class="linkbtn" href="https://developers.make.com/mcp-server" target="_blank" rel="noopener">Make: инструкция по установке</a><a class="linkbtn" href="https://mcp.pipedream.com/" target="_blank" rel="noopener">Pipedream: инструкция по установке</a><a class="linkbtn" href="https://composio.dev/" target="_blank" rel="noopener">Composio: инструкция по установке</a><a class="linkbtn" href="https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp" target="_blank" rel="noopener">ElevenLabs: инструкция по установке</a><a class="linkbtn" href="https://huggingface.co/docs/hub/agents-mcp" target="_blank" rel="noopener">Hugging Face: инструкция по установке</a><a class="linkbtn" href="https://replicate.com/docs/reference/mcp" target="_blank" rel="noopener">Replicate: инструкция по установке</a><a class="linkbtn" href="https://github.com/perplexityai/modelcontextprotocol" target="_blank" rel="noopener">Perplexity: инструкция по установке</a><a class="linkbtn" href="https://runway.com/mcp" target="_blank" rel="noopener">Runway: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-16">10. На каждый день</h2><p>Маленькая установка, большая разница.</p><div class="grid2"><div class="cardb"><h3>Filesystem · эталонный</h3><p>Читает и правит файлы в разрешённых папках на компьютере.</p></div><div class="cardb"><h3>Memory · эталонный</h3><p>Память в виде графа знаний: Claude помнит факты о тебе между чатами.</p></div><div class="cardb"><h3>Sequential Thinking · эталонный</h3><p>Заставляет разбирать сложную задачу по шагам с пересмотром.</p></div><div class="cardb"><h3>Time · эталонный</h3><p>Текущее время, часовые пояса и расчёт дат.</p></div><div class="cardb"><h3>Google Maps · официальный</h3><p>Места, маршруты и данные Google Карт для агентов.</p></div><div class="cardb"><h3>Home Assistant · официальный</h3><p>Управляет умным домом через встроенную интеграцию Home Assistant.</p></div><div class="cardb"><h3>Desktop Commander · сообщество</h3><p>Выполняет команды терминала и правит файлы на компьютере.</p></div><div class="cardb"><h3>YouTube Transcript · сообщество</h3><p>Достаёт расшифровку ролика YouTube для выжимки.</p></div><div class="cardb"><h3>Spotify · сообщество</h3><p>Поиск музыки и управление воспроизведением Spotify.</p></div><div class="cardb"><h3>Telegram · сообщество</h3><p>Читает чаты, ищет и отправляет сообщения в Telegram от твоего аккаунта.</p></div></div><h3>Официальные страницы и установка</h3><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem" target="_blank" rel="noopener">Filesystem: инструкция по установке</a><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/memory" target="_blank" rel="noopener">Memory: инструкция по установке</a><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking" target="_blank" rel="noopener">Sequential Thinking: инструкция по установке</a><a class="linkbtn" href="https://github.com/modelcontextprotocol/servers/tree/main/src/time" target="_blank" rel="noopener">Time: инструкция по установке</a><a class="linkbtn" href="https://developers.google.com/maps/ai/maps-experience-agent-tools" target="_blank" rel="noopener">Google Maps: инструкция по установке</a><a class="linkbtn" href="https://www.home-assistant.io/integrations/mcp_server/" target="_blank" rel="noopener">Home Assistant: инструкция по установке</a><a class="linkbtn" href="https://github.com/wonderwhy-er/DesktopCommanderMCP" target="_blank" rel="noopener">Desktop Commander: инструкция по установке</a><a class="linkbtn" href="https://github.com/kimtaeyoon83/mcp-server-youtube-transcript" target="_blank" rel="noopener">YouTube Transcript: инструкция по установке</a><a class="linkbtn" href="https://github.com/varunneal/spotify-mcp" target="_blank" rel="noopener">Spotify: инструкция по установке</a><a class="linkbtn" href="https://github.com/chigwell/telegram-mcp" target="_blank" rel="noopener">Telegram: инструкция по установке</a></div>
+<div class="sec"><h2 id="sec-17">Что изменилось в списке на декабрь 2026</h2><p>Оригинальный англоязычный список собирался раньше, и часть ссылок в нём уже устарела. При проверке поменяли вот что:</p><ul><li>Semgrep: отдельный репозиторий в архиве, сервер теперь встроен в саму программу semgrep.</li><li>Browserbase, Box, Webflow, Sanity, ElevenLabs, Snowflake и Runway: старые репозитории в архиве, компании перевели серверы в удалённый режим, ссылки ведут на новые официальные страницы.</li><li>Salesforce: локальный сервер Salesforce DX закрыт 2 ноября 2026 года, ссылка ведёт на хостинговые серверы Salesforce.</li><li>WhatsApp: сервер сообщества не обновлялся с июля 2025 года, вместо него в списке Telegram, он нам ближе и живой.</li><li>Google Drive, Gmail, Google Calendar и Microsoft 365 отмечены как коннекторы Claude: их делает Anthropic, и включаются они в настройках без установки.</li><li>Zapier, Razorpay и часть платёжных сервисов ограничивают работу по странам. Перед установкой открой сайт сервиса и проверь, что твой аккаунт там вообще работает.</li></ul></div>
+<div class="sec"><h2 id="sec-18">Частые вопросы</h2><h3>Нужен ли платный тариф Claude?</h3><p>Нет. На бесплатном тарифе работает один свой коннектор по ссылке и локальные серверы в Claude Desktop. Платный тариф снимает ограничение на число коннекторов.</p><h3>Сколько серверов держать включёнными?</h3><p>Пять-восемь под текущую задачу. Остальные отключай в меню инструментов чата, в Claude Code через /mcp. Чем меньше лишних инструментов, тем точнее Claude выбирает нужный.</p><h3>Сервер подключён, а Claude им не пользуется</h3><p>Назови сервер прямо в просьбе: «через Notion найди…». Если всё равно не работает, проверь значок инструментов в чате, статус в /mcp и логи в разделе «Разработчик».</p><h3>Это безопасно для моих данных?</h3><p>Официальные серверы работают с теми правами, которые ты дал при входе. Риск появляется у серверов сообщества и у связки «чтение чужого контента плюс право отправлять». Пройди чек-лист из раздела про безопасность, и риск становится управляемым.</p></div>
+<style>.endq{margin:34px 0 8px;padding:22px 24px;border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:14px;background:var(--surface)}.endq p{margin:0 0 14px;font-weight:600;font-size:16px;line-height:1.5;color:var(--text)}.endb{display:flex;flex-direction:column;gap:10px}.endbtn{display:block;text-align:center;font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.endbtn:hover{opacity:.85}</style><div class="endq"><p>Ты дочитал до конца, значит тебе правда интересно. Выбери, что дальше, и я отвечу тебе в чате лично:</p><div class="endb"><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-razbor" target="_blank" rel="noopener">Разбери мой блог</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-agent" target="_blank" rel="noopener">Хочу так же, с агентом</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-vopros" target="_blank" rel="noopener">Остался вопрос по гайду</a></div></div>
+
+<div class="cta"><span class="eyebrow"><i class="dot"></i>Следующий шаг</span><div class="ttl">Хочешь так же, но под свой блог и продукт?</div><p class="sub">Я собрал систему, по которой обычный человек запускает блог с нуля и набирает аудиторию без съёмок, монтажа и команды. Внутри разбор, с которого стартовал сам.</p><a class="cta-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/">Открыть разбор: с чего начать<span class="ar">&#8594;</span></a></div>
+</article>
+<aside class="toc"><div class="h">На странице</div><a href="#sec-0">Что такое MCP и как читать список</a><a href="#sec-1">Установка в Claude Desktop и на claude.ai: удалённый сервер по ссылке</a><a href="#sec-2">Установка в Claude Desktop: локальный сервер через конфиг</a><a href="#sec-3">Установка в Claude Code: четыре команды</a><a href="#sec-4">Проверка после установки: промпт на одно безопасное действие</a><a href="#sec-5">Наборы под задачу: что ставить первым</a><a href="#sec-6">Безопасность: как проверить сервер сообщества за пять минут</a><a href="#sec-7">1. Код и Git</a><a href="#sec-8">2. Облака и DevOps</a><a href="#sec-9">3. Браузер и веб</a><a href="#sec-10">4. Базы данных</a><a href="#sec-11">5. Бизнес и платежи</a><a href="#sec-12">6. Документы и заметки</a><a href="#sec-13">7. Команда и проекты</a><a href="#sec-14">8. Дизайн и контент</a><a href="#sec-15">9. Автоматизация и ИИ</a><a href="#sec-16">10. На каждый день</a><a href="#sec-17">Что изменилось в списке на декабрь 2026</a><a href="#sec-18">Частые вопросы</a></aside>
+</main>
+<footer class="ft"><div class="ft-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><span class="sp"></span><nav class="ft-links"><a href="/">Все материалы</a><a href="/about/">Обо мне</a><a href="/oferta/">Оферта</a><a href="/policy/">Политика</a><a href="https://blog.vladimir-izhmukov.ru/">Блог</a><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></nav></div><div class="ft-bot">Владимир Ижмуков · @reelsmentor_ai · канал @Ai_realshift</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.getAttribute('data-text')).then(function(){
+      var o=b.textContent;b.textContent='Скопировано';b.classList.add('done');
+      setTimeout(function(){b.textContent=o;b.classList.remove('done');},1600);
+    });
+  });
+});
+</script>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.toc a');
+  var heads=Array.prototype.slice.call(document.querySelectorAll('.sec h2[id]'));
+  if(!links.length||!heads.length)return;
+  function mark(){
+    var cur=0;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top<=90)cur=i;else break;
+    }
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  // The observer fires exactly when a heading crosses the band under the header, which
+  // is exactly when the active section can change. The class is then set from geometry
+  // so a section taller than the band (most of them) never leaves the menu blank.
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(mark,{rootMargin:'-86px 0px -70% 0px',threshold:0});
+    heads.forEach(function(h){io.observe(h);});
+  }else{
+    window.addEventListener('scroll',mark,{passive:true});
+  }
+  mark();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    var h=a.getAttribute('href'),el=document.getElementById(h.slice(1));
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    history.replaceState(null,'',h);
+  });});
+})();
+</script>
+<script src="/blog-goals.js" data-ym="110633946" defer></script></body></html>
