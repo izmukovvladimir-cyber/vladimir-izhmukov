@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Голосовой промпт для нейросети и автоматизация контента: 6 нейросетей по шагам</title><meta name="description" content="Как научить ChatGPT и Claude писать твоим голосом: промпт для файла голоса, инструкция проекта и конвейер роликов через ElevenLabs, Hedra, Runway и CapCut."><meta property="og:description" content="Как научить ChatGPT и Claude писать твоим голосом: промпт для файла голоса, инструкция проекта и конвейер роликов через ElevenLabs, Hedra, Runway и CapCut."><meta name="twitter:description" content="Как научить ChatGPT и Claude писать твоим голосом: промпт для файла голоса, инструкция проекта и конвейер роликов через ElevenLabs, Hedra, Runway и CapCut."><link rel="canonical" href="https://vladimir-izhmukov.ru/guide-voys/"><meta property="og:url" content="https://vladimir-izhmukov.ru/guide-voys/"><meta property="og:title" content="Голосовой промпт для нейросети и автоматизация контента: 6 нейросетей по шагам"><meta name="twitter:title" content="Голосовой промпт для нейросети и автоматизация контента: 6 нейросетей по шагам"><meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Владимир Ижмуков"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110633946,'init',{webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src='https://mc.yandex.ru/watch/110633946' style='position:absolute;left:-9999px' alt=''></div></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"><style>
+:root{
+--accent:#bff03a;--accent-ink:#16180f;--ink:#16180f;--offwhite:#ffffff;
+--bg-light:#f6f4ec;--bg-dark:#14150f;
+--bg:var(--bg-light);--text:#1c1c1f;--muted:#6b7280;--surface:#ffffff;
+--card-bg:rgba(0,0,0,.035);--card-border:rgba(0,0,0,.10);--hair:rgba(0,0,0,.08);
+--dot:rgba(0,0,0,.05);--shadow:0 10px 30px rgba(0,0,0,.10);
+--font-display:'Inter Tight',system-ui,sans-serif;
+--font-body:'Inter',system-ui,-apple-system,sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,monospace;
+--font-serif:'PT Serif',Georgia,serif;
+}
+:root[data-theme=dark]{
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]){
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--font-mono)}
+/* ============ header ============ */
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hair)}
+.hd-in{height:66px;max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:24px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.04em;text-transform:uppercase;color:var(--text);display:inline-flex;align-items:center;flex:none;white-space:nowrap}
+.logo .sq{width:8px;height:8px;background:var(--accent);border:1.5px solid var(--ink);display:inline-block;margin:0 5px 0 3px}
+:root[data-theme=dark] .logo .sq{border-color:rgba(255,255,255,.7)}
+.hd-nav{display:flex;align-items:center;gap:22px;font-size:14px;flex:none}
+.hd-nav a{color:var(--muted);position:relative;padding:4px 1px;transition:color .15s;white-space:nowrap}
+.hd-nav a:hover{color:var(--text)}
+.hd-nav a.cur{color:var(--text);font-weight:600}
+.hd-nav a.cur::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--text);opacity:.8}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tgl{width:34px;height:34px;border:1px solid var(--hair);border-radius:9px;display:grid;place-items:center;color:var(--text);background:none;cursor:pointer;padding:0;transition:border-color .15s}
+.tgl:hover{border-color:var(--muted)}
+.tgl svg{display:block;width:15px;height:15px}
+.tgl .ic-sun{display:none}
+:root[data-theme=dark] .tgl .ic-sun{display:block}
+:root[data-theme=dark] .tgl .ic-moon{display:none}
+.hd-btn{font-family:var(--font-display);font-size:14px;font-weight:600;padding:10px 17px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);transition:transform .12s;flex:none}
+.hd-btn:hover{transform:translateY(-1px)}
+.hd-btn .ar{transition:transform .15s}
+.hd-btn:hover .ar{transform:translateX(3px)}
+:root[data-theme=dark] .hd-btn{border-color:var(--accent)}
+/* ============ shell ============ */
+.wrap{max-width:1340px;margin:0 auto;padding:0 44px 60px}
+.eyebrow{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.eyebrow .dot{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .eyebrow .dot{outline-color:rgba(255,255,255,.35)}
+/* ============ hero ============ */
+.hero{margin:26px 0 6px;border-radius:18px;overflow:hidden;background:var(--ink);color:#f5f5f0;position:relative;min-height:340px;display:flex}
+/* the cover art already carries the dot-grid, the lime bloom and the dark left half the
+   headline sits on, so the CSS grid/glow layers stay off (two of each only muddies it) */
+.hero .art{position:absolute;inset:0;background:var(--ink) url('/media/hero-kb.jpg') center right/cover no-repeat}
+/* /about/ reuses the hero card, but its column is half the width of the index, so the copy
+   cannot lie ON the portrait (it landed straight on his face). The art takes the right half,
+   the copy the left, and a fade on the art's left edge stitches the two together */
+.hero.about-hero{min-height:420px}
+.hero.about-hero .art{left:auto;right:0;width:50%;background:url('/media/about-vladimir.jpg') right center/cover no-repeat;
+-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 44%);mask-image:linear-gradient(90deg,transparent 0%,#000 44%)}
+.hero.about-hero .txt{max-width:50%;background:none}
+.hero.about-hero h1{font-size:32px;max-width:12ch}
+.hero.about-hero .desc{font-size:15px;max-width:30ch}
+@media(max-width:760px){
+/* stacked: portrait on top as a band, copy under it on solid ink, nothing overlaps */
+.hero.about-hero{display:block;padding-top:210px}
+.hero.about-hero .art{left:0;right:0;width:100%;height:230px;background-position:center 22%;
+-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.hero.about-hero .txt{max-width:100%;padding-top:6px}
+.hero.about-hero h1{font-size:27px;max-width:none}
+.hero.about-hero .desc{max-width:none}
+}
+.hero .grid{display:none}
+.hero .glow{display:none}
+/* scrim keeps the copy on dark whatever the glow does behind it (on narrow screens the
+   glow otherwise floods the whole card and the title lands on bright lime) */
+.hero .txt{position:relative;z-index:2;padding:44px 44px 38px;display:flex;flex-direction:column;max-width:760px;
+background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 88%,transparent) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 62%,transparent 100%)}
+.hero .eyebrow{color:var(--accent)}
+/* hero is always the dark ink card, so its title must not follow --text (black on black in light theme) */
+.hero h1{font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:18px 0 14px;max-width:17ch;color:#f5f5f0}
+.hero .desc{font-size:16px;line-height:1.55;color:rgba(245,245,240,.72);max-width:52ch;margin:0}
+.hero .read{margin-top:auto;padding-top:30px;display:inline-flex;align-items:center;gap:14px;color:#fbfbf8;cursor:pointer;align-self:flex-start}
+.hero .read .circ{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);flex:none;transition:transform .15s}
+.hero .read:hover .circ{transform:translateX(3px)}
+.hero .read .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* ============ search ============ */
+/* the codeword box. while Instagram DM is blocked the funnel cannot deliver a magnet,
+   so the caption sends people here and they type the same word into this field. it has
+   to be the first thing seen under the hero, hence the size and the accent border. */
+/* the sticky header would otherwise cover the label when we land here via ?q= or the
+   hero button, so keep its height as scroll margin */
+.srch{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--hair);scroll-margin-top:84px}
+.srch-l{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 10px}
+.srch-w{position:relative;display:flex;align-items:center}
+.srch-w .ic{position:absolute;left:18px;width:17px;height:17px;flex:none;opacity:.55;pointer-events:none}
+#q{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;color:var(--text);background:var(--card-bg);
+border:1.5px solid var(--card-border);border-radius:999px;padding:16px 52px 16px 46px;outline:none;transition:border-color .15s}
+#q::placeholder{color:var(--muted)}
+#q:focus{border-color:var(--ink)}
+:root[data-theme=dark] #q:focus{border-color:var(--accent)}
+.srch-x{position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--muted);
+font-size:19px;line-height:1;cursor:pointer;display:none;place-items:center;font-family:inherit}
+.srch-x:hover{color:var(--text)}
+.srch-x.on{display:grid}
+@media(max-width:640px){#q{font-size:16px;padding:14px 46px 14px 42px}}
+/* ============ tabs ============ */
+/* grid, not flex-wrap: inline chips left a ragged right edge and one orphan on the
+   second row. auto-fit + minmax(240px) resolves to exactly 5 columns on a 1440 shell
+   (avail 1352px: 6 cols would need 240*6+8*5=1480), so 10 chips read as a deliberate
+   5+5 block. Narrow screens re-solve to 4/3/2 columns via the overrides below. */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:20px 0 0}
+.tab{font-size:13px;font-weight:500;padding:9px 14px;border-radius:999px;border:1px solid var(--card-border);color:var(--muted);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .15s,color .15s;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0}
+.tab:hover{color:var(--text);border-color:var(--muted)}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+:root[data-theme=dark] .tab.on{border-color:var(--accent)}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:18px 0 14px}
+/* ============ cards ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{border:1px solid var(--card-border);border-radius:14px;padding:18px;background:var(--card-bg);display:flex;flex-direction:column;gap:9px;min-height:158px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+:root[data-theme=dark] .card:hover{border-color:var(--accent)}
+.card .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.card .tag .d{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .card .tag .d{outline-color:rgba(255,255,255,.35)}
+.card .ct{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
+.card .cd{font-size:13.5px;color:var(--muted);line-height:1.5;flex:1;margin:0}
+.card .cm{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.empty{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--muted);padding:30px 0}
+/* ============ article ============ */
+.page{max-width:760px;margin:0 auto;padding:34px 44px 60px}
+.pcol{min-width:0}
+/* ============ toc: long guides only (4+ sections), shell adds .has-toc ============ */
+/* the reading column keeps the exact measure of a short guide (672px = 760 minus the
+   44px gutters), the menu hangs to its right and the pair is centered together, so a
+   long guide reads at the same width as a short one. */
+.page.has-toc{max-width:1180px;display:grid;grid-template-columns:minmax(0,672px) 200px;gap:44px;justify-content:center;align-items:start}
+/* padding-top 0 so «На странице» sits on the breadcrumb line of the article column */
+.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:12.5px;padding:0 0 24px}
+.toc .h{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-left:13px}
+/* the marker gutter is always reserved (transparent border), so switching sections
+   recolors in place instead of nudging the text. NB: .toc scrolls on the y axis, which
+   makes the x axis a scroll box too, so a negative margin here would be clipped away. */
+.toc a{display:block;color:var(--muted);padding:5px 0 5px 11px;line-height:1.4;border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);font-weight:600;border-left-color:var(--accent)}
+.toc{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.18) transparent}
+.toc::-webkit-scrollbar{width:5px}
+.toc::-webkit-scrollbar-track{background:transparent}
+.toc::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:10px}
+:root[data-theme=dark] .toc{scrollbar-color:rgba(255,255,255,.2) transparent}
+:root[data-theme=dark] .toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+/* anchor lands below the sticky header, not under it */
+.sec h2[id]{scroll-margin-top:86px}
+/* no room for a side column: fall back to the plain reading page */
+@media(max-width:1100px){
+.page.has-toc{display:block;max-width:760px}
+.toc{display:none}
+}
+.bc{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.bc a:hover{color:var(--text)}
+h1{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0 0 6px;color:var(--text)}
+.lead{font-family:var(--font-serif);font-size:20px;line-height:1.5;font-weight:700;color:var(--text);border-left:3px solid var(--accent);padding-left:18px;margin:20px 0 22px}
+.meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--hair);margin-bottom:26px}
+.how{border:1px solid var(--card-border);border-radius:12px;background:var(--surface);padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.56;color:var(--text)}
+/* book-style contents: guides split into parts ("parts" in content json) */
+.book{border:1.5px solid var(--ink);border-radius:14px;background:var(--card-bg);padding:20px 22px;margin:22px 0}
+.book .h{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 12px}
+.book .bpart{padding:12px 0;border-top:1px solid var(--card-border)}
+.book .bph{display:block;font-family:var(--font-display);font-size:16.5px;font-weight:700;color:var(--text)}
+.book .bph .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:13px}
+.book .bpart p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:6px 0 8px}
+.book ol{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.6}
+.book ol a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--card-border)}
+.part-h{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-.02em;margin:40px 0 4px;scroll-margin-top:86px}
+.part-h .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;font-size:16px;vertical-align:middle}
+.part-d{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+.p,.sec{border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);padding:20px;margin:18px 0}
+.p .num{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border:1px solid var(--ink);padding:3px 10px;margin-bottom:10px}
+:root[data-theme=dark] .p .num{border-color:var(--accent)}
+.p h2{font-family:var(--font-display);font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.p .when{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.sec h2{font-family:var(--font-display);font-size:22px;margin:0 0 10px;font-weight:700;letter-spacing:-.015em}
+.sec h3{font-family:var(--font-display);font-size:17px;margin:18px 0 6px;font-weight:700}
+.sec p,.p p{font-size:15.5px;line-height:1.66;margin:10px 0}
+.sec ol,.sec ul{margin:8px 0;padding-left:22px;font-size:15.5px;line-height:1.66}
+.sec li{margin:0 0 7px}
+.sec li::marker{color:var(--muted)}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.box{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;color:var(--text);overflow-x:auto}
+.copy{font-family:var(--font-mono);font-size:11px;color:var(--muted);background:none;border:1px solid var(--card-border);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.copy:hover{color:var(--text);border-color:var(--muted)}
+.copy.done{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+.ex{font-size:14px;color:var(--muted);margin-top:12px}
+.ex b{color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.cardb{background:var(--surface);border:1px solid var(--card-border);border-radius:12px;padding:14px 16px}
+.cardb h3{font-family:var(--font-display);margin:0 0 6px;font-size:16px}
+.cardb ul,.cardb ol{padding-left:18px;margin:6px 0;font-size:14.5px}
+.cardb p{font-size:14.5px;margin:6px 0}
+.quote{font-family:var(--font-serif);font-style:italic;color:var(--text);opacity:.85;border-left:3px solid var(--accent);padding-left:14px;margin:14px 0;font-size:15.5px}
+.note{font-size:14.5px;line-height:1.56;color:var(--text);background:var(--surface);border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:14px 0}
+.linkbtn{display:inline-block;margin:12px 0 4px;font-weight:600;font-size:15px;color:var(--text);word-break:break-word;border-bottom:2px solid var(--accent)}
+.lnk{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.lnk:hover{opacity:.75}
+.blogx{max-width:760px;margin:34px auto 0}
+.blogx .sec h3{margin:18px 0 4px}
+.blogx .sec ul{margin:4px 0 0}
+.linkbtn:hover{opacity:.75}
+.mid{margin:26px 0;text-align:center}
+.mid a{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--offwhite);border:1px solid var(--ink)}
+:root[data-theme=dark] .mid a{background:var(--surface);border-color:var(--accent);color:var(--text)}
+/* ============ CTA ============ */
+.cta{margin:40px 0 6px;padding:30px 32px;border-radius:18px;background:var(--ink);color:#f5f5f0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:10px 10px}
+.cta .ttl{font-family:var(--font-display);font-size:25px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px}
+.cta .sub{font-size:14.5px;line-height:1.55;color:rgba(245,245,240,.68);margin:0 0 20px;max-width:60ch}
+.cta .eyebrow{color:var(--accent)}
+.cta-btn{font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);display:inline-flex;align-items:center;gap:9px}
+.cta-btn:hover{transform:translateY(-1px)}
+/* ============ footer ============ */
+.ft{border-top:1px solid var(--hair);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px;padding:36px 0 26px}
+.ft-in{max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ft-in .logo{font-size:17px}
+.ft-links{display:flex;gap:20px;font-size:13.5px;color:var(--text);opacity:.82}
+.ft-links a:hover{opacity:1}
+.ft-bot{max-width:1340px;margin:20px auto 0;padding:16px 44px 0;border-top:1px solid var(--hair);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* ============ responsive ============ */
+@media(max-width:900px){
+.hd-in,.wrap,.ft-in,.ft-bot{padding-left:20px;padding-right:20px}
+.page{padding:26px 20px 50px}
+/* narrow: the copy sits ON the artwork (no room to dodge it), so the scrim goes near-opaque
+   under the text and only clears near the bottom edge, where the art can breathe */
+.hero .txt{padding:30px 24px 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 94%,transparent) 0%,color-mix(in srgb,var(--ink) 88%,transparent) 68%,color-mix(in srgb,var(--ink) 60%,transparent) 100%)}
+.hero .art{background-position:72% center}
+.hero h1{font-size:29px}
+.hero{min-height:0}
+h1{font-size:28px}
+.grid2{grid-template-columns:1fr}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+}
+@media(max-width:700px){
+.hd-in{height:60px;gap:12px}
+.hd-nav{display:none}
+.logo{font-size:16px}
+.hd-btn{font-size:12.5px;padding:9px 13px}
+.cards{grid-template-columns:1fr}
+.cta{padding:24px 20px}
+.cta .ttl{font-size:21px}
+.lead{font-size:18px}
+.ft-in{gap:14px}
+}
+/* phone: logo + toggle + CTA must all survive on a 390px bar, so tighten the type
+   and let the CTA label clamp instead of pushing the button off the screen */
+@media(max-width:460px){
+.hd-in{gap:8px;padding:0 14px}
+.logo{font-size:12.5px}
+.hd-btn{font-size:11px;padding:8px 10px;gap:5px;min-width:0}
+.hd-btn .lb{display:block;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgl{width:32px;height:32px}
+.wrap,.ft-in,.ft-bot{padding-left:14px;padding-right:14px}
+.page{padding:22px 14px 44px}
+/* phone: 2 even columns. 3 would starve the longest label ("Образ и внешность")
+   and force a mid-word wrap inside the pill. */
+.tabs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+.tab{font-size:12.5px;padding:9px 8px}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  function set(t){d.setAttribute('data-theme',t);}
+  var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+  var s=null;try{s=localStorage.getItem('vi-theme');}catch(e){}
+  set(q||s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.tgl');if(!b)return;
+    var n=d.getAttribute('data-theme')==='dark'?'light':'dark';
+    set(n);try{localStorage.setItem('vi-theme',n);}catch(err){}
+  });
+})();
+</script>
+</head><body><header class="hd"><div class="hd-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><nav class="hd-nav"><a href="/">Все материалы</a><a href="/about/">Обо мне</a></nav><span class="sp"></span><div class="tools"><button class="tgl" type="button" aria-label="Сменить тему"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button><a class="hd-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/"><span class="lb">С чего начать в соцсетях</span><span class="ar">&#8594;</span></a></div></div></header>
+<main class="page has-toc">
+<article class="pcol">
+<div class="bc"><a href="/#cat-kontent">Контент</a></div>
+<h1>ВОЙС: голосовой промпт и конвейер контента на шести нейросетях</h1>
+<p class="lead">Голосовой промпт, который снимает твою манеру речи с твоих же текстов и голосовых и превращает её в файл голоса. Плюс рабочий промпт, который пишет этим голосом, и пошаговая инструкция, как связать шесть нейросетей в один конвейер: от идеи до смонтированного ролика с твоим голосом и аватаром.</p>
+<p class="meta">Для экспертов и блогеров, которые хотят отдать производство контента нейросетям и при этом звучать как они сами. Сначала голос, потом конвейер: без файла голоса любая нейросеть пишет усреднённым тоном, и аудитория это слышит.</p>
+<div class="sec"><h2 id="sec-0">1. Почему нейросеть пишет за тебя чужим голосом</h2><p>Когда ты просишь ChatGPT или Claude написать пост, модель берёт самый частый способ говорить на эту тему. Получается гладкий текст, который мог написать кто угодно. Подписчики узнают его за пару строк и листают дальше. Исправляется это одним файлом: в нём описано, как говоришь именно ты, и модель читает его перед каждым текстом.</p><ol><li>Файл голоса описывает речь через наблюдаемые признаки: длину фраз, любимые слова, как ты начинаешь и заканчиваешь мысль, как шутишь, чего никогда не говоришь. Признаки модель повторяет точно, а с пожеланием «пиши живо» ей просто нечего делать.</li><li>Снимать голос нужно с живого материала: твои посты, расшифровки голосовых, ответы клиентам. Чем ближе материал к разговорной речи, тем точнее файл.</li><li>Файл кладётся в проект один раз, и дальше каждый текст в этом проекте выходит твоим голосом без напоминаний.</li></ol><div class="note">Проверка, нужен ли тебе файл голоса: возьми последний пост, который написала нейросеть, и дай прочитать человеку, который тебя знает. Если он не узнал твою манеру с первых трёх строк, файла не хватает.</div></div>
+<div class="sec"><h2 id="sec-1">2. Собери материал для голоса</h2><p>Голос снимается с того, что у тебя уже есть. Собери всё в один документ, по порядку, без правок.</p><ol><li>От 10 до 20 твоих постов или подписей к рилсам, которые набрали больше обычного. Это голос, на который аудитория уже отреагировала.</li><li>Три голосовых сообщения по 3-5 минут, где ты объясняешь клиенту или другу свою тему. Расшифруй их через встроенную расшифровку Telegram или загрузи в ChatGPT. Расшифровку не причёсывай: оговорки и повторы тоже часть голоса.</li><li>Пять своих ответов клиентам в переписке. Там слышно, как ты говоришь с одним человеком, а посты почти всегда звучат как речь со сцены.</li><li>Список из пяти слов и оборотов, которые тебя бесят в чужих текстах. Это будущий список запретов.</li></ol><div class="note">Если постов мало, запиши пять голосовых на темы своих частых вопросов и расшифруй их. Пятнадцать минут твоей живой речи дают модели больше, чем двадцать отредактированных постов.</div></div>
+<div class="sec"><h2 id="sec-2">3. Голосовой промпт: снимаем твою манеру в файл</h2><p>Вставь промпт в Claude или ChatGPT, ниже приложи собранный материал. На выходе получишь готовый файл голоса из восьми разделов. Сохрани его в документ: дальше он работает в каждом проекте.</p><div class="lblrow"><span class="lbl">Голосовой промпт</span><button class="copy" data-text="Действуй как редактор-лингвист, который двадцать лет ставит голос авторам и умеет описать манеру человека так, чтобы её мог повторить другой писатель.
+
+Задача: по моим текстам и расшифровкам ниже составить ФАЙЛ ГОЛОСА. Его будет читать нейросеть перед каждым текстом, поэтому описывай только наблюдаемые признаки, которые можно проверить в тексте. Оценки вроде «живой», «искренний», «экспертный» запрещены.
+
+Обо мне:
+Ниша: [чем занимаешься, например «психолог, работаю с выгоранием у мам в декрете»]
+Кому пишу: [кто читает, например «женщины 28-40, устали, мало времени»]
+Где публикую: [Instagram, Telegram, YouTube]
+
+Формат ответа строго такой, восемь разделов:
+1. Длина и ритм. Средняя длина предложения в словах, как часто короткие фразы, где я ставлю абзац.
+2. Входы. Пять типичных первых фраз, дословно из материала, и правило, по которому я начинаю.
+3. Выходы. Как я заканчиваю мысль и пост, три примера дословно.
+4. Словарь. 15 слов и оборотов, которые я использую чаще других, с примером из материала.
+5. Обращение. На ты или на вы, как называю читателя, говорю ли от себя.
+6. Юмор и эмоции. Где и как я шучу, как показываю злость, радость, сомнение. С примерами.
+7. Запреты. Слова и конструкции, которых у меня нет и быть не должно. Добавь сюда мой список: [5 слов, которые бесят].
+8. Эталон. Перепиши мой самый слабый текст из материала моим голосом по пунктам 1-7 и покажи рядом оригинал.
+
+Правила:
+- Каждый признак подтверждай цитатой из материала.
+- Если материала мало для раздела, так и напиши «мало данных» и скажи, что мне донести.
+- Ничего не придумывай за меня.
+
+Материал:
+[вставь сюда посты, расшифровки голосовых и ответы клиентам]">Скопировать</button></div><div class="box">Действуй как редактор-лингвист, который двадцать лет ставит голос авторам и умеет описать манеру человека так, чтобы её мог повторить другой писатель.
+
+Задача: по моим текстам и расшифровкам ниже составить ФАЙЛ ГОЛОСА. Его будет читать нейросеть перед каждым текстом, поэтому описывай только наблюдаемые признаки, которые можно проверить в тексте. Оценки вроде «живой», «искренний», «экспертный» запрещены.
+
+Обо мне:
+Ниша: [чем занимаешься, например «психолог, работаю с выгоранием у мам в декрете»]
+Кому пишу: [кто читает, например «женщины 28-40, устали, мало времени»]
+Где публикую: [Instagram, Telegram, YouTube]
+
+Формат ответа строго такой, восемь разделов:
+1. Длина и ритм. Средняя длина предложения в словах, как часто короткие фразы, где я ставлю абзац.
+2. Входы. Пять типичных первых фраз, дословно из материала, и правило, по которому я начинаю.
+3. Выходы. Как я заканчиваю мысль и пост, три примера дословно.
+4. Словарь. 15 слов и оборотов, которые я использую чаще других, с примером из материала.
+5. Обращение. На ты или на вы, как называю читателя, говорю ли от себя.
+6. Юмор и эмоции. Где и как я шучу, как показываю злость, радость, сомнение. С примерами.
+7. Запреты. Слова и конструкции, которых у меня нет и быть не должно. Добавь сюда мой список: [5 слов, которые бесят].
+8. Эталон. Перепиши мой самый слабый текст из материала моим голосом по пунктам 1-7 и покажи рядом оригинал.
+
+Правила:
+- Каждый признак подтверждай цитатой из материала.
+- Если материала мало для раздела, так и напиши «мало данных» и скажи, что мне донести.
+- Ничего не придумывай за меня.
+
+Материал:
+[вставь сюда посты, расшифровки голосовых и ответы клиентам]</div><div class="note">Прочитай раздел 8. Если эталон звучит как ты, файл готов. Если нет, напиши модели, какие три фразы звучат чужими и почему, и попроси поправить разделы, из которых они выросли. Обычно хватает одного круга правок.</div></div>
+<div class="sec"><h2 id="sec-3">4. Закрепи голос в проекте, чтобы не вставлять его каждый раз</h2><p>Файл голоса работает, когда модель видит его до твоего запроса. В обеих нейросетях для этого есть проекты.</p><div class="grid2"><div class="cardb"><h3>Claude</h3><ol><li>Создай проект, назови его «Контент [твоё имя]».</li><li>В инструкции проекта вставь рабочий промпт из раздела 5.</li><li>В знания проекта загрузи файл голоса и 5 своих лучших постов как образцы.</li><li>Все тексты пиши только внутри этого проекта.</li></ol></div><div class="cardb"><h3>ChatGPT</h3><ol><li>Создай проект или свой GPT с тем же названием.</li><li>В инструкции вставь рабочий промпт из раздела 5.</li><li>Файл голоса и образцы загрузи в файлы проекта.</li><li>Если пользуешься GPT, отключи веб-поиск: он тянет чужие формулировки в текст.</li></ol></div></div></div>
+<div class="sec"><h2 id="sec-4">5. Рабочий промпт: пишет посты и сценарии твоим голосом</h2><p>Это инструкция проекта. Она заставляет модель сверяться с файлом голоса и самой ловить свои шаблоны до того, как текст попадёт к тебе.</p><div class="lblrow"><span class="lbl">Инструкция проекта</span><button class="copy" data-text="Ты пишешь тексты для [имя], [ниша]. Аудитория: [кто читает].
+
+Перед каждым текстом прочитай файл голоса из знаний проекта и пиши строго по нему: длина фраз, входы, выходы, словарь, обращение, запреты.
+
+На любой запрос выдавай результат в таком виде:
+1. Текст целиком, готовый к публикации.
+2. Под текстом строка «Проверка голоса»: три признака из файла голоса, которые ты использовал, и одна фраза, в которой сомневаешься.
+
+Жёсткие правила:
+- Никаких длинных тире, вместо них точка или запятая.
+- Никаких противопоставлений в духе «дело не в этом, дело в том».
+- Никаких вступлений, приветствий и выводов «итак, подведём итог».
+- Факты, цифры и истории бери только из того, что я дал. Нет фактов, спроси.
+- Если запрос размытый, задай один уточняющий вопрос и остановись.
+
+Пример запроса: «Сценарий рилса на 30 секунд про то, почему клиенты пропадают после первой консультации. Хук, три пункта, призыв написать слово ПЛАН».
+Пример ответа: сценарий по секундам твоим голосом и строка «Проверка голоса».">Скопировать</button></div><div class="box">Ты пишешь тексты для [имя], [ниша]. Аудитория: [кто читает].
+
+Перед каждым текстом прочитай файл голоса из знаний проекта и пиши строго по нему: длина фраз, входы, выходы, словарь, обращение, запреты.
+
+На любой запрос выдавай результат в таком виде:
+1. Текст целиком, готовый к публикации.
+2. Под текстом строка «Проверка голоса»: три признака из файла голоса, которые ты использовал, и одна фраза, в которой сомневаешься.
+
+Жёсткие правила:
+- Никаких длинных тире, вместо них точка или запятая.
+- Никаких противопоставлений в духе «дело не в этом, дело в том».
+- Никаких вступлений, приветствий и выводов «итак, подведём итог».
+- Факты, цифры и истории бери только из того, что я дал. Нет фактов, спроси.
+- Если запрос размытый, задай один уточняющий вопрос и остановись.
+
+Пример запроса: «Сценарий рилса на 30 секунд про то, почему клиенты пропадают после первой консультации. Хук, три пункта, призыв написать слово ПЛАН».
+Пример ответа: сценарий по секундам твоим голосом и строка «Проверка голоса».</div></div>
+<div class="sec"><h2 id="sec-5">6. Конвейер на шести нейросетях: кто за что отвечает</h2><p>Каждая нейросеть делает свою часть, а результат одной становится входом следующей. Так команда из дизайнера, сценариста и монтажёра превращается в шесть вкладок браузера.</p><div class="grid2"><div class="cardb"><h3>1. Claude: идеи и стратегия</h3><p>Вход: боли аудитории и твои прошлые ролики с цифрами. Выход: контент-план на неделю, где у каждого ролика есть хук, одна мысль и призыв.</p></div><div class="cardb"><h3>2. ChatGPT: сценарии, посты, обложки</h3><p>Вход: строка плана. Выход: сценарий по секундам, подпись к посту твоим голосом и картинка для обложки.</p></div><div class="cardb"><h3>3. ElevenLabs: твой голос</h3><p>Вход: сценарий. Выход: аудиофайл, начитанный клоном твоего голоса. Ты больше не записываешь каждый ролик вслух.</p></div><div class="cardb"><h3>4. Hedra: говорящий аватар</h3><p>Вход: твоё фото и аудио из ElevenLabs. Выход: видео, где ты говоришь этот текст в кадре, с движением губ под звук.</p></div><div class="cardb"><h3>5. Runway: перебивки</h3><p>Вход: описание сцены или фото. Выход: короткие клипы на 5 или 10 секунд, которыми монтаж перебивает говорящую голову.</p></div><div class="cardb"><h3>6. CapCut: сборка</h3><p>Вход: аватар, перебивки, музыка. Выход: готовый рилс с субтитрами, зумами и переходами по одному шаблону.</p></div></div></div>
+<div class="sec"><h2 id="sec-6">7. Шаг 1, Claude: план недели из болей аудитории</h2><p>План делается один раз на неделю. Работай в проекте с файлом голоса, тогда хуки сразу звучат твоими.</p><div class="lblrow"><span class="lbl">Промпт: план недели</span><button class="copy" data-text="Действуй как контент-стратег, который ведёт экспертные блоги в Instagram и судит ролики по удержанию и сохранениям.
+
+Вводные:
+Ниша: [ниша]
+Аудитория и её главные боли: [3-5 болей своими словами]
+Мои ролики за последний месяц с цифрами: [название, просмотры, сохранения, комментарии]
+Что я продаю или куда веду: [консультация, курс, канал, лид-магнит со словом]
+Сколько роликов в неделю: [число]
+
+Сделай:
+1. Разбор: какие 2 темы из моих роликов зашли лучше и почему, одной строкой на каждую.
+2. План на неделю таблицей: день, тема, хук первой фразой, одна мысль ролика, формат (аватар, перебивки, текст на экране), призыв.
+3. Для каждого ролика отметь, к какой боли он привязан.
+
+Правила: хук не длиннее 12 слов, в нём есть человек, деталь или вопрос. Одна мысль на ролик. Если цифр по роликам нет, опирайся на боли и скажи, что замерить через неделю.">Скопировать</button></div><div class="box">Действуй как контент-стратег, который ведёт экспертные блоги в Instagram и судит ролики по удержанию и сохранениям.
+
+Вводные:
+Ниша: [ниша]
+Аудитория и её главные боли: [3-5 болей своими словами]
+Мои ролики за последний месяц с цифрами: [название, просмотры, сохранения, комментарии]
+Что я продаю или куда веду: [консультация, курс, канал, лид-магнит со словом]
+Сколько роликов в неделю: [число]
+
+Сделай:
+1. Разбор: какие 2 темы из моих роликов зашли лучше и почему, одной строкой на каждую.
+2. План на неделю таблицей: день, тема, хук первой фразой, одна мысль ролика, формат (аватар, перебивки, текст на экране), призыв.
+3. Для каждого ролика отметь, к какой боли он привязан.
+
+Правила: хук не длиннее 12 слов, в нём есть человек, деталь или вопрос. Одна мысль на ролик. Если цифр по роликам нет, опирайся на боли и скажи, что замерить через неделю.</div></div>
+<div class="sec"><h2 id="sec-7">8. Шаг 2, ChatGPT: сценарий, подпись и обложка</h2><p>Берёшь одну строку плана и получаешь всё текстовое и картинку для ролика за один запрос.</p><div class="lblrow"><span class="lbl">Промпт: пакет на один ролик</span><button class="copy" data-text="Строка плана: [вставь строку из таблицы недели]
+
+Сделай пакет на один рилс моим голосом по файлу голоса:
+1. Сценарий на [25-40] секунд таблицей: секунда, что я говорю, что на экране. Темп 2,5 слова в секунду, посчитай и напиши итоговую длину.
+2. Текст для озвучки отдельным блоком без таблицы и ремарок, только то, что я произношу. Числа пиши словами, сложные слова разбей на понятное произношение.
+3. Подпись к посту: хук первой строкой, 3-4 строки пользы, призыв [слово или действие], 3-5 хэштегов по теме.
+4. Сгенерируй обложку 4:5: [опиши себя или стиль], крупный заголовок из хука в 2-3 строки, читается на маленьком экране.
+
+Если в строке плана не хватает фактов для пользы, задай мне вопрос и ничего не выдумывай.">Скопировать</button></div><div class="box">Строка плана: [вставь строку из таблицы недели]
+
+Сделай пакет на один рилс моим голосом по файлу голоса:
+1. Сценарий на [25-40] секунд таблицей: секунда, что я говорю, что на экране. Темп 2,5 слова в секунду, посчитай и напиши итоговую длину.
+2. Текст для озвучки отдельным блоком без таблицы и ремарок, только то, что я произношу. Числа пиши словами, сложные слова разбей на понятное произношение.
+3. Подпись к посту: хук первой строкой, 3-4 строки пользы, призыв [слово или действие], 3-5 хэштегов по теме.
+4. Сгенерируй обложку 4:5: [опиши себя или стиль], крупный заголовок из хука в 2-3 строки, читается на маленьком экране.
+
+Если в строке плана не хватает фактов для пользы, задай мне вопрос и ничего не выдумывай.</div><div class="note">Текст для озвучки идёт в ElevenLabs как есть. Блок без ремарок нужен потому, что клон голоса прочитает вслух всё, что увидит, включая слова «пауза» и «на экране».</div></div>
+<div class="mid"><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></div>
+<div class="sec"><h2 id="sec-8">9. Шаг 3, ElevenLabs: клон твоего голоса</h2><p>Клонируешь голос один раз, дальше каждый сценарий озвучивается за минуту.</p><ol><li>Запиши на телефон в тихой комнате 2-3 минуты чистой речи без музыки и эха: перечитай вслух свой лучший пост, потом расскажи о своей теме своими словами. Держи телефон на расстоянии ладони от рта.</li><li>В ElevenLabs открой раздел голосов и создай мгновенный клон (Instant Voice Clone), загрузи запись. Для мгновенного клона хватает пары минут. Профессиональный клон требует от 30 минут записи и звучит точнее, к нему переходи, когда конвейер уже работает.</li><li>Вставь текст для озвучки из шага 2, выбери свой голос и самую новую многоязычную модель, она лучше держит русские ударения.</li><li>Ползунок стабильности держи около середины: выше звучит ровно и скучно, ниже начинает плыть интонация. Похожесть ставь повыше.</li><li>Прослушай целиком. Неправильное ударение исправляй в тексте: замени слово синонимом или поставь знак ударения над гласной, потом перегенерируй только этот кусок.</li><li>Скачай аудио в MP3, назови файл датой и номером ролика из плана.</li></ol></div>
+<div class="sec"><h2 id="sec-9">10. Шаг 4, Hedra: ты в кадре без съёмки</h2><p>Hedra оживляет фото под звук: двигает губы, голову и мимику так, что ты говоришь текст из ElevenLabs.</p><ol><li>Подготовь 2-3 фото по пояс или по грудь: лицо анфас, рот закрыт, хороший дневной свет, спокойный фон. Фото с открытым ртом и в очках дают артефакты на губах.</li><li>В Hedra создай видео из персонажа: загрузи фото, затем аудио из ElevenLabs. Формат кадра ставь вертикальный 9:16.</li><li>В описании сцены пиши только поведение: «спокойно говорит в камеру, иногда кивает, лёгкие жесты руками». Внешность модель возьмёт с фото.</li><li>Длинный сценарий режь на куски по 15-20 секунд и генерируй по очереди: на коротких кусках губы точнее совпадают со звуком.</li><li>Каждый кусок смотри на скорости 1x со звуком. Брак видно на звуках «м», «б», «п», где губы должны сомкнуться.</li></ol><div class="note">Чередуй два-три разных фото между роликами недели. Один и тот же кадр пять дней подряд зритель замечает и перестаёт верить.</div></div>
+<div class="sec"><h2 id="sec-10">11. Шаг 5, Runway: перебивки, которые держат внимание</h2><p>Говорящая голова дольше 4-5 секунд подряд теряет зрителя. Перебивки меняют картинку и показывают то, о чём ты говоришь.</p><div class="lblrow"><span class="lbl">Промпт для сцены в Runway</span><button class="copy" data-text="[Кто или что в кадре], [действие одним глаголом], [место и время суток]. Camera: [slow push in / handheld / static top view]. Lighting: [soft daylight / warm lamp / neon]. Vertical 9:16, realistic, no text, no logos.
+
+Пример: A woman in a beige sweater closes her laptop and exhales with relief, cozy kitchen in the evening. Camera: slow push in. Lighting: warm lamp. Vertical 9:16, realistic, no text, no logos.">Скопировать</button></div><div class="box">[Кто или что в кадре], [действие одним глаголом], [место и время суток]. Camera: [slow push in / handheld / static top view]. Lighting: [soft daylight / warm lamp / neon]. Vertical 9:16, realistic, no text, no logos.
+
+Пример: A woman in a beige sweater closes her laptop and exhales with relief, cozy kitchen in the evening. Camera: slow push in. Lighting: warm lamp. Vertical 9:16, realistic, no text, no logos.</div><ol><li>Пиши промпт по-английски по шаблону выше: русский Runway понимает хуже, и сцены выходят случайнее.</li><li>Лучше всего работает режим из картинки: сгенерируй кадр в ChatGPT, загрузи в Runway и опиши только движение. Так ты управляешь композицией.</li><li>Бери 5 секунд на клип. На 10 секундах чаще ломается физика рук и предметов.</li><li>На ролик в 30 секунд хватает 3-4 перебивок, по одной на каждую новую мысль сценария.</li></ol></div>
+<div class="sec"><h2 id="sec-11">12. Шаг 6, CapCut: сборка по одному шаблону</h2><p>Первый ролик собираешь руками и сохраняешь как шаблон. Дальше каждый новый ролик это замена файлов в готовой сборке.</p><ol><li>Проект 9:16, на дорожку положи видео аватара из Hedra целиком, звук бери из него.</li><li>Перебивки из Runway ставь поверх аватара в местах, где в сценарии начинается новая мысль. Звук аватара под ними оставляй, человек продолжает слышать тебя.</li><li>Автосубтитры: язык русский, крупный жирный шрифт, 2-4 слова на экране, ключевое слово в каждой фразе выдели цветом. Субтитры держи в средней трети кадра, внизу их закрывает интерфейс Instagram.</li><li>Зумы: на каждом смысловом ударении в речи аватара плавный наезд на 10-15 процентов на полсекунды. Это заменяет смену крупности, которой у аватара нет.</li><li>Переходы между аватаром и перебивками короткие, до 0,3 секунды, или прямой склейкой. Длинные эффекты выглядят дёшево.</li><li>Музыку ставь на 15-20 процентов громкости под голосом.</li><li>Сохрани проект как шаблон. Следующий ролик: заменить аватар, перебивки и пересоздать субтитры.</li></ol></div>
+<div class="sec"><h2 id="sec-12">13. Как это превращается в автомат</h2><p>Автоматизация начинается с порядка. Когда каждый шаг всегда одинаковый, его можно делать пачкой и отдавать дальше без твоего участия.</p><ol><li>Работай пачками, одна нейросеть за раз: сначала план на неделю, потом все сценарии подряд, потом вся озвучка, потом все аватары. Переключение между инструментами съедает больше всего сил.</li><li>Одна папка на неделю, внутри папки по номерам роликов из плана. Файлы называй одинаково: «03_voice.mp3», «03_avatar.mp4», «03_broll_1.mp4». Тогда сборку может делать помощник или другая нейросеть без вопросов.</li><li>Все промпты из этой инструкции сохрани в проекте Claude или ChatGPT как заметки. Твоя часть работы сокращается до одной строки плана на каждый ролик.</li><li>Раз в неделю отдай в Claude цифры вышедших роликов и попроси разбор по промпту из шага 1. Следующий план строится на том, что сработало именно у тебя.</li><li>Когда конвейер идёт две недели без сбоев, переходи на профессиональный клон голоса и добавляй второй формат роликов.</li></ol></div>
+<div class="sec"><h2 id="sec-13">14. Проверка ролика перед публикацией</h2><p>Шесть вопросов. Хотя бы один ответ «нет» значит вернуться на нужный шаг.</p><ol><li>Текст звучит как я, если прочитать его вслух другу? Если нет, шаг 2 и файл голоса.</li><li>В первой фразе есть человек, деталь или вопрос, и она короче 12 слов?</li><li>Ударения в озвучке все правильные, и голос не плывёт на длинных фразах?</li><li>Губы аватара смыкаются на «м», «б», «п», и нет дёргания головы на склейках кусков?</li><li>Картинка меняется хотя бы раз в 4-5 секунд?</li><li>Субтитры не закрывают лицо и не уходят в нижнюю пятую часть кадра?</li></ol></div>
+<style>.endq{margin:34px 0 8px;padding:22px 24px;border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:14px;background:var(--surface)}.endq p{margin:0 0 14px;font-weight:600;font-size:16px;line-height:1.5;color:var(--text)}.endb{display:flex;flex-direction:column;gap:10px}.endbtn{display:block;text-align:center;font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.endbtn:hover{opacity:.85}</style><div class="endq"><p>Ты дочитал до конца, значит тебе правда интересно. Выбери, что дальше, и я отвечу тебе в чате лично:</p><div class="endb"><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-razbor" target="_blank" rel="noopener">Разбери мой блог</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-agent" target="_blank" rel="noopener">Хочу так же, с агентом</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-vopros" target="_blank" rel="noopener">Остался вопрос по гайду</a></div></div>
+
+<div class="cta"><span class="eyebrow"><i class="dot"></i>Следующий шаг</span><div class="ttl">Хочешь так же, но под свой блог и продукт?</div><p class="sub">Я собрал систему, по которой обычный человек запускает блог с нуля и набирает аудиторию без съёмок, монтажа и команды. Внутри разбор, с которого стартовал сам.</p><a class="cta-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/">Открыть разбор: с чего начать<span class="ar">&#8594;</span></a></div>
+</article>
+<aside class="toc"><div class="h">На странице</div><a href="#sec-0">1. Почему нейросеть пишет за тебя чужим голосом</a><a href="#sec-1">2. Собери материал для голоса</a><a href="#sec-2">3. Голосовой промпт: снимаем твою манеру в файл</a><a href="#sec-3">4. Закрепи голос в проекте, чтобы не вставлять его каждый раз</a><a href="#sec-4">5. Рабочий промпт: пишет посты и сценарии твоим голосом</a><a href="#sec-5">6. Конвейер на шести нейросетях: кто за что отвечает</a><a href="#sec-6">7. Шаг 1, Claude: план недели из болей аудитории</a><a href="#sec-7">8. Шаг 2, ChatGPT: сценарий, подпись и обложка</a><a href="#sec-8">9. Шаг 3, ElevenLabs: клон твоего голоса</a><a href="#sec-9">10. Шаг 4, Hedra: ты в кадре без съёмки</a><a href="#sec-10">11. Шаг 5, Runway: перебивки, которые держат внимание</a><a href="#sec-11">12. Шаг 6, CapCut: сборка по одному шаблону</a><a href="#sec-12">13. Как это превращается в автомат</a><a href="#sec-13">14. Проверка ролика перед публикацией</a></aside>
+</main>
+<footer class="ft"><div class="ft-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><span class="sp"></span><nav class="ft-links"><a href="/">Все материалы</a><a href="/about/">Обо мне</a><a href="/oferta/">Оферта</a><a href="/policy/">Политика</a><a href="https://blog.vladimir-izhmukov.ru/">Блог</a><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></nav></div><div class="ft-bot">Владимир Ижмуков · @reelsmentor_ai · канал @Ai_realshift</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.getAttribute('data-text')).then(function(){
+      var o=b.textContent;b.textContent='Скопировано';b.classList.add('done');
+      setTimeout(function(){b.textContent=o;b.classList.remove('done');},1600);
+    });
+  });
+});
+</script>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.toc a');
+  var heads=Array.prototype.slice.call(document.querySelectorAll('.sec h2[id]'));
+  if(!links.length||!heads.length)return;
+  function mark(){
+    var cur=0;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top<=90)cur=i;else break;
+    }
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  // The observer fires exactly when a heading crosses the band under the header, which
+  // is exactly when the active section can change. The class is then set from geometry
+  // so a section taller than the band (most of them) never leaves the menu blank.
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(mark,{rootMargin:'-86px 0px -70% 0px',threshold:0});
+    heads.forEach(function(h){io.observe(h);});
+  }else{
+    window.addEventListener('scroll',mark,{passive:true});
+  }
+  mark();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    var h=a.getAttribute('href'),el=document.getElementById(h.slice(1));
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    history.replaceState(null,'',h);
+  });});
+})();
+</script>
+<script src="/blog-goals.js" data-ym="110633946" defer></script></body></html>
