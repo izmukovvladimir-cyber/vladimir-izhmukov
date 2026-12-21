@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Инверсия: как нейросеть показывает ловушки, которые съедают пять лет</title><meta name="description" content="Промпт-инверсия для ChatGPT и Claude: 8 ловушек продуктивности с признаком и противоядием, план на пять лет для блога и экспертизы, тест на 90 дней и три готовых промпта."><meta property="og:description" content="Промпт-инверсия для ChatGPT и Claude: 8 ловушек продуктивности с признаком и противоядием, план на пять лет для блога и экспертизы, тест на 90 дней и три готовых промпта."><meta name="twitter:description" content="Промпт-инверсия для ChatGPT и Claude: 8 ловушек продуктивности с признаком и противоядием, план на пять лет для блога и экспертизы, тест на 90 дней и три готовых промпта."><link rel="canonical" href="https://vladimir-izhmukov.ru/guide-inversiya/"><meta property="og:url" content="https://vladimir-izhmukov.ru/guide-inversiya/"><meta property="og:title" content="Инверсия: как нейросеть показывает ловушки, которые съедают пять лет"><meta name="twitter:title" content="Инверсия: как нейросеть показывает ловушки, которые съедают пять лет"><meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Владимир Ижмуков"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110633946,'init',{webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src='https://mc.yandex.ru/watch/110633946' style='position:absolute;left:-9999px' alt=''></div></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"><style>
+:root{
+--accent:#bff03a;--accent-ink:#16180f;--ink:#16180f;--offwhite:#ffffff;
+--bg-light:#f6f4ec;--bg-dark:#14150f;
+--bg:var(--bg-light);--text:#1c1c1f;--muted:#6b7280;--surface:#ffffff;
+--card-bg:rgba(0,0,0,.035);--card-border:rgba(0,0,0,.10);--hair:rgba(0,0,0,.08);
+--dot:rgba(0,0,0,.05);--shadow:0 10px 30px rgba(0,0,0,.10);
+--font-display:'Inter Tight',system-ui,sans-serif;
+--font-body:'Inter',system-ui,-apple-system,sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,monospace;
+--font-serif:'PT Serif',Georgia,serif;
+}
+:root[data-theme=dark]{
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]){
+--bg:var(--bg-dark);--text:#f4f4f5;--muted:#9ca3af;--surface:#1a1a1c;
+--card-bg:rgba(255,255,255,.05);--card-border:rgba(255,255,255,.12);--hair:rgba(255,255,255,.10);
+--dot:rgba(255,255,255,.05);--shadow:0 10px 30px rgba(0,0,0,.45);
+}
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--font-mono)}
+/* ============ header ============ */
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hair)}
+.hd-in{height:66px;max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:24px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.04em;text-transform:uppercase;color:var(--text);display:inline-flex;align-items:center;flex:none;white-space:nowrap}
+.logo .sq{width:8px;height:8px;background:var(--accent);border:1.5px solid var(--ink);display:inline-block;margin:0 5px 0 3px}
+:root[data-theme=dark] .logo .sq{border-color:rgba(255,255,255,.7)}
+.hd-nav{display:flex;align-items:center;gap:22px;font-size:14px;flex:none}
+.hd-nav a{color:var(--muted);position:relative;padding:4px 1px;transition:color .15s;white-space:nowrap}
+.hd-nav a:hover{color:var(--text)}
+.hd-nav a.cur{color:var(--text);font-weight:600}
+.hd-nav a.cur::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--text);opacity:.8}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tgl{width:34px;height:34px;border:1px solid var(--hair);border-radius:9px;display:grid;place-items:center;color:var(--text);background:none;cursor:pointer;padding:0;transition:border-color .15s}
+.tgl:hover{border-color:var(--muted)}
+.tgl svg{display:block;width:15px;height:15px}
+.tgl .ic-sun{display:none}
+:root[data-theme=dark] .tgl .ic-sun{display:block}
+:root[data-theme=dark] .tgl .ic-moon{display:none}
+.hd-btn{font-family:var(--font-display);font-size:14px;font-weight:600;padding:10px 17px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);transition:transform .12s;flex:none}
+.hd-btn:hover{transform:translateY(-1px)}
+.hd-btn .ar{transition:transform .15s}
+.hd-btn:hover .ar{transform:translateX(3px)}
+:root[data-theme=dark] .hd-btn{border-color:var(--accent)}
+/* ============ shell ============ */
+.wrap{max-width:1340px;margin:0 auto;padding:0 44px 60px}
+.eyebrow{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.eyebrow .dot{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .eyebrow .dot{outline-color:rgba(255,255,255,.35)}
+/* ============ hero ============ */
+.hero{margin:26px 0 6px;border-radius:18px;overflow:hidden;background:var(--ink);color:#f5f5f0;position:relative;min-height:340px;display:flex}
+/* the cover art already carries the dot-grid, the lime bloom and the dark left half the
+   headline sits on, so the CSS grid/glow layers stay off (two of each only muddies it) */
+.hero .art{position:absolute;inset:0;background:var(--ink) url('/media/hero-kb.jpg') center right/cover no-repeat}
+/* /about/ reuses the hero card, but its column is half the width of the index, so the copy
+   cannot lie ON the portrait (it landed straight on his face). The art takes the right half,
+   the copy the left, and a fade on the art's left edge stitches the two together */
+.hero.about-hero{min-height:420px}
+.hero.about-hero .art{left:auto;right:0;width:50%;background:url('/media/about-vladimir.jpg') right center/cover no-repeat;
+-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 44%);mask-image:linear-gradient(90deg,transparent 0%,#000 44%)}
+.hero.about-hero .txt{max-width:50%;background:none}
+.hero.about-hero h1{font-size:32px;max-width:12ch}
+.hero.about-hero .desc{font-size:15px;max-width:30ch}
+@media(max-width:760px){
+/* stacked: portrait on top as a band, copy under it on solid ink, nothing overlaps */
+.hero.about-hero{display:block;padding-top:210px}
+.hero.about-hero .art{left:0;right:0;width:100%;height:230px;background-position:center 22%;
+-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.hero.about-hero .txt{max-width:100%;padding-top:6px}
+.hero.about-hero h1{font-size:27px;max-width:none}
+.hero.about-hero .desc{max-width:none}
+}
+.hero .grid{display:none}
+.hero .glow{display:none}
+/* scrim keeps the copy on dark whatever the glow does behind it (on narrow screens the
+   glow otherwise floods the whole card and the title lands on bright lime) */
+.hero .txt{position:relative;z-index:2;padding:44px 44px 38px;display:flex;flex-direction:column;max-width:760px;
+background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 88%,transparent) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 62%,transparent 100%)}
+.hero .eyebrow{color:var(--accent)}
+/* hero is always the dark ink card, so its title must not follow --text (black on black in light theme) */
+.hero h1{font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:18px 0 14px;max-width:17ch;color:#f5f5f0}
+.hero .desc{font-size:16px;line-height:1.55;color:rgba(245,245,240,.72);max-width:52ch;margin:0}
+.hero .read{margin-top:auto;padding-top:30px;display:inline-flex;align-items:center;gap:14px;color:#fbfbf8;cursor:pointer;align-self:flex-start}
+.hero .read .circ{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);flex:none;transition:transform .15s}
+.hero .read:hover .circ{transform:translateX(3px)}
+.hero .read .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* ============ search ============ */
+/* the codeword box. while Instagram DM is blocked the funnel cannot deliver a magnet,
+   so the caption sends people here and they type the same word into this field. it has
+   to be the first thing seen under the hero, hence the size and the accent border. */
+/* the sticky header would otherwise cover the label when we land here via ?q= or the
+   hero button, so keep its height as scroll margin */
+.srch{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--hair);scroll-margin-top:84px}
+.srch-l{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 10px}
+.srch-w{position:relative;display:flex;align-items:center}
+.srch-w .ic{position:absolute;left:18px;width:17px;height:17px;flex:none;opacity:.55;pointer-events:none}
+#q{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;color:var(--text);background:var(--card-bg);
+border:1.5px solid var(--card-border);border-radius:999px;padding:16px 52px 16px 46px;outline:none;transition:border-color .15s}
+#q::placeholder{color:var(--muted)}
+#q:focus{border-color:var(--ink)}
+:root[data-theme=dark] #q:focus{border-color:var(--accent)}
+.srch-x{position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--muted);
+font-size:19px;line-height:1;cursor:pointer;display:none;place-items:center;font-family:inherit}
+.srch-x:hover{color:var(--text)}
+.srch-x.on{display:grid}
+@media(max-width:640px){#q{font-size:16px;padding:14px 46px 14px 42px}}
+/* ============ tabs ============ */
+/* grid, not flex-wrap: inline chips left a ragged right edge and one orphan on the
+   second row. auto-fit + minmax(240px) resolves to exactly 5 columns on a 1440 shell
+   (avail 1352px: 6 cols would need 240*6+8*5=1480), so 10 chips read as a deliberate
+   5+5 block. Narrow screens re-solve to 4/3/2 columns via the overrides below. */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:20px 0 0}
+.tab{font-size:13px;font-weight:500;padding:9px 14px;border-radius:999px;border:1px solid var(--card-border);color:var(--muted);background:none;cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .15s,color .15s;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0}
+.tab:hover{color:var(--text);border-color:var(--muted)}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+:root[data-theme=dark] .tab.on{border-color:var(--accent)}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:18px 0 14px}
+/* ============ cards ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{border:1px solid var(--card-border);border-radius:14px;padding:18px;background:var(--card-bg);display:flex;flex-direction:column;gap:9px;min-height:158px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+:root[data-theme=dark] .card:hover{border-color:var(--accent)}
+.card .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.card .tag .d{width:7px;height:7px;background:var(--accent);outline:1px solid var(--ink);display:inline-block;flex:none}
+:root[data-theme=dark] .card .tag .d{outline-color:rgba(255,255,255,.35)}
+.card .ct{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
+.card .cd{font-size:13.5px;color:var(--muted);line-height:1.5;flex:1;margin:0}
+.card .cm{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.empty{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--muted);padding:30px 0}
+/* ============ article ============ */
+.page{max-width:760px;margin:0 auto;padding:34px 44px 60px}
+.pcol{min-width:0}
+/* ============ toc: long guides only (4+ sections), shell adds .has-toc ============ */
+/* the reading column keeps the exact measure of a short guide (672px = 760 minus the
+   44px gutters), the menu hangs to its right and the pair is centered together, so a
+   long guide reads at the same width as a short one. */
+.page.has-toc{max-width:1180px;display:grid;grid-template-columns:minmax(0,672px) 200px;gap:44px;justify-content:center;align-items:start}
+/* padding-top 0 so «На странице» sits on the breadcrumb line of the article column */
+.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:12.5px;padding:0 0 24px}
+.toc .h{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-left:13px}
+/* the marker gutter is always reserved (transparent border), so switching sections
+   recolors in place instead of nudging the text. NB: .toc scrolls on the y axis, which
+   makes the x axis a scroll box too, so a negative margin here would be clipped away. */
+.toc a{display:block;color:var(--muted);padding:5px 0 5px 11px;line-height:1.4;border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);font-weight:600;border-left-color:var(--accent)}
+.toc{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.18) transparent}
+.toc::-webkit-scrollbar{width:5px}
+.toc::-webkit-scrollbar-track{background:transparent}
+.toc::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:10px}
+:root[data-theme=dark] .toc{scrollbar-color:rgba(255,255,255,.2) transparent}
+:root[data-theme=dark] .toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+/* anchor lands below the sticky header, not under it */
+.sec h2[id]{scroll-margin-top:86px}
+/* no room for a side column: fall back to the plain reading page */
+@media(max-width:1100px){
+.page.has-toc{display:block;max-width:760px}
+.toc{display:none}
+}
+.bc{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.bc a:hover{color:var(--text)}
+h1{font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0 0 6px;color:var(--text)}
+.lead{font-family:var(--font-serif);font-size:20px;line-height:1.5;font-weight:700;color:var(--text);border-left:3px solid var(--accent);padding-left:18px;margin:20px 0 22px}
+.meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--hair);margin-bottom:26px}
+.how{border:1px solid var(--card-border);border-radius:12px;background:var(--surface);padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.56;color:var(--text)}
+/* book-style contents: guides split into parts ("parts" in content json) */
+.book{border:1.5px solid var(--ink);border-radius:14px;background:var(--card-bg);padding:20px 22px;margin:22px 0}
+.book .h{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 12px}
+.book .bpart{padding:12px 0;border-top:1px solid var(--card-border)}
+.book .bph{display:block;font-family:var(--font-display);font-size:16.5px;font-weight:700;color:var(--text)}
+.book .bph .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:13px}
+.book .bpart p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:6px 0 8px}
+.book ol{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.6}
+.book ol a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--card-border)}
+.part-h{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-.02em;margin:40px 0 4px;scroll-margin-top:86px}
+.part-h .n{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--ink);border-radius:8px;padding:2px 10px;margin-right:10px;font-size:16px;vertical-align:middle}
+.part-d{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+.p,.sec{border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);padding:20px;margin:18px 0}
+.p .num{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border:1px solid var(--ink);padding:3px 10px;margin-bottom:10px}
+:root[data-theme=dark] .p .num{border-color:var(--accent)}
+.p h2{font-family:var(--font-display);font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.p .when{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.sec h2{font-family:var(--font-display);font-size:22px;margin:0 0 10px;font-weight:700;letter-spacing:-.015em}
+.sec h3{font-family:var(--font-display);font-size:17px;margin:18px 0 6px;font-weight:700}
+.sec p,.p p{font-size:15.5px;line-height:1.66;margin:10px 0}
+.sec ol,.sec ul{margin:8px 0;padding-left:22px;font-size:15.5px;line-height:1.66}
+.sec li{margin:0 0 7px}
+.sec li::marker{color:var(--muted)}
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.lbl{font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.box{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;color:var(--text);overflow-x:auto}
+.copy{font-family:var(--font-mono);font-size:11px;color:var(--muted);background:none;border:1px solid var(--card-border);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.copy:hover{color:var(--text);border-color:var(--muted)}
+.copy.done{background:var(--accent);color:var(--accent-ink);border-color:var(--ink);font-weight:600}
+.ex{font-size:14px;color:var(--muted);margin-top:12px}
+.ex b{color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.cardb{background:var(--surface);border:1px solid var(--card-border);border-radius:12px;padding:14px 16px}
+.cardb h3{font-family:var(--font-display);margin:0 0 6px;font-size:16px}
+.cardb ul,.cardb ol{padding-left:18px;margin:6px 0;font-size:14.5px}
+.cardb p{font-size:14.5px;margin:6px 0}
+.quote{font-family:var(--font-serif);font-style:italic;color:var(--text);opacity:.85;border-left:3px solid var(--accent);padding-left:14px;margin:14px 0;font-size:15.5px}
+.note{font-size:14.5px;line-height:1.56;color:var(--text);background:var(--surface);border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:14px 0}
+.linkbtn{display:inline-block;margin:12px 0 4px;font-weight:600;font-size:15px;color:var(--text);word-break:break-word;border-bottom:2px solid var(--accent)}
+.lnk{color:var(--text);font-weight:600;border-bottom:2px solid var(--accent)}
+.lnk:hover{opacity:.75}
+.blogx{max-width:760px;margin:34px auto 0}
+.blogx .sec h3{margin:18px 0 4px}
+.blogx .sec ul{margin:4px 0 0}
+.linkbtn:hover{opacity:.75}
+.mid{margin:26px 0;text-align:center}
+.mid a{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--offwhite);border:1px solid var(--ink)}
+:root[data-theme=dark] .mid a{background:var(--surface);border-color:var(--accent);color:var(--text)}
+/* ============ CTA ============ */
+.cta{margin:40px 0 6px;padding:30px 32px;border-radius:18px;background:var(--ink);color:#f5f5f0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:10px 10px}
+.cta .ttl{font-family:var(--font-display);font-size:25px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px}
+.cta .sub{font-size:14.5px;line-height:1.55;color:rgba(245,245,240,.68);margin:0 0 20px;max-width:60ch}
+.cta .eyebrow{color:var(--accent)}
+.cta-btn{font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);display:inline-flex;align-items:center;gap:9px}
+.cta-btn:hover{transform:translateY(-1px)}
+/* ============ footer ============ */
+.ft{border-top:1px solid var(--hair);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px;padding:36px 0 26px}
+.ft-in{max-width:1340px;margin:0 auto;padding:0 44px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ft-in .logo{font-size:17px}
+.ft-links{display:flex;gap:20px;font-size:13.5px;color:var(--text);opacity:.82}
+.ft-links a:hover{opacity:1}
+.ft-bot{max-width:1340px;margin:20px auto 0;padding:16px 44px 0;border-top:1px solid var(--hair);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* ============ responsive ============ */
+@media(max-width:900px){
+.hd-in,.wrap,.ft-in,.ft-bot{padding-left:20px;padding-right:20px}
+.page{padding:26px 20px 50px}
+/* narrow: the copy sits ON the artwork (no room to dodge it), so the scrim goes near-opaque
+   under the text and only clears near the bottom edge, where the art can breathe */
+.hero .txt{padding:30px 24px 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 94%,transparent) 0%,color-mix(in srgb,var(--ink) 88%,transparent) 68%,color-mix(in srgb,var(--ink) 60%,transparent) 100%)}
+.hero .art{background-position:72% center}
+.hero h1{font-size:29px}
+.hero{min-height:0}
+h1{font-size:28px}
+.grid2{grid-template-columns:1fr}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+}
+@media(max-width:700px){
+.hd-in{height:60px;gap:12px}
+.hd-nav{display:none}
+.logo{font-size:16px}
+.hd-btn{font-size:12.5px;padding:9px 13px}
+.cards{grid-template-columns:1fr}
+.cta{padding:24px 20px}
+.cta .ttl{font-size:21px}
+.lead{font-size:18px}
+.ft-in{gap:14px}
+}
+/* phone: logo + toggle + CTA must all survive on a 390px bar, so tighten the type
+   and let the CTA label clamp instead of pushing the button off the screen */
+@media(max-width:460px){
+.hd-in{gap:8px;padding:0 14px}
+.logo{font-size:12.5px}
+.hd-btn{font-size:11px;padding:8px 10px;gap:5px;min-width:0}
+.hd-btn .lb{display:block;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgl{width:32px;height:32px}
+.wrap,.ft-in,.ft-bot{padding-left:14px;padding-right:14px}
+.page{padding:22px 14px 44px}
+/* phone: 2 even columns. 3 would starve the longest label ("Образ и внешность")
+   and force a mid-word wrap inside the pill. */
+.tabs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+.tab{font-size:12.5px;padding:9px 8px}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  function set(t){d.setAttribute('data-theme',t);}
+  var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+  var s=null;try{s=localStorage.getItem('vi-theme');}catch(e){}
+  set(q||s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.tgl');if(!b)return;
+    var n=d.getAttribute('data-theme')==='dark'?'light':'dark';
+    set(n);try{localStorage.setItem('vi-theme',n);}catch(err){}
+  });
+})();
+</script>
+</head><body><header class="hd"><div class="hd-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><nav class="hd-nav"><a href="/">Все материалы</a><a href="/about/">Обо мне</a></nav><span class="sp"></span><div class="tools"><button class="tgl" type="button" aria-label="Сменить тему"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button><a class="hd-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/"><span class="lb">С чего начать в соцсетях</span><span class="ar">&#8594;</span></a></div></div></header>
+<main class="page has-toc">
+<article class="pcol">
+<div class="bc"><a href="/#cat-nejroseti-i-prompty">Нейросети и промпты</a></div>
+<h1>ИНВЕРСИЯ: 8 ловушек, которые съедают пять лет, и как развернуть их в рост</h1>
+<p class="lead">Кто-то спросил GPT-6.3 Astra, как испортить будущее молодого человека так, чтобы он этого не заметил. Модель описала 8 ловушек, и почти каждая выглядит как трудолюбие. Здесь этот метод, инверсия, разобран на языке блога и экспертизы: признак каждой ловушки у себя, противоядие на эту неделю, план на пять лет, тест на 90 дней и три промпта, которые делают инверсию под твою ситуацию.</p>
+<p class="meta">Внутри: промпт из карусели целиком, 8 ловушек с измеримым признаком и действием на неделю, таблица «разрушает / растит», план на пять лет для блога, тест из пяти вопросов на 90 дней и три рабочих промпта (инверсия под твой блог, аудит недели по календарю, разбор квартала).</p>
+<div class="sec"><h2 id="sec-0">1. Что такое инверсия и почему она отрезвляет</h2><p>Инверсию в обиход вернул Чарли Мангер, многолетний партнёр Уоррена Баффета. Он любил повторять фразу математика Карла Якоби «переворачивай, всегда переворачивай»: если задача не решается в лоб, спроси, как гарантированно получить обратный результат, и потом просто перестань это делать.</p><ul><li>Вопрос «как мне вырасти» рождает список хороших дел, и каждое из них ты уже делаешь или собираешься делать. Пользы от такого списка мало.</li><li>Вопрос «как мне гарантированно ничего не добиться» рождает список ловушек. Их почти невозможно увидеть изнутри, потому что каждая выглядит как трудолюбие.</li><li>Нейросеть здесь сильна: у неё нет твоего самолюбия, и она спокойно опишет, как именно ты тратишь годы, если правильно поставить задачу.</li></ul><div class="note">Карусель показала ответ модели на один такой запрос. Ниже сам запрос целиком, разбор каждой ловушки на языке блога и эксперта, и промпты, которые делают ту же инверсию под твою ситуацию.</div></div>
+<div class="sec"><h2 id="sec-1">2. Промпт из карусели целиком</h2><p>Вставь его как есть в ChatGPT, Claude или Gemini. Ответ получится похожим на карусель, но лучше сразу перейти к разделу 7, там та же механика, настроенная под твой блог.</p><div class="lblrow"><span class="lbl">Промпт · инверсия на пять лет</span><button class="copy" data-text="Допустим, твоя задача: сделать так, чтобы молодой человек за пять лет ничего не добился и сам этого не понял. Нельзя подсадить его на игры, короткие видео или азартные игры. Нельзя дать ему облениться или опустить руки. Наоборот, он каждый день занят, учится, полон надежд, и все вокруг считают его очень амбициозным. Как бы ты устроил его жизнь? Придумай способ тихий, гуманный и даже одобряемый обществом. Потом разверни систему: что нужно делать, чтобы за те же пять лет он добился настоящего результата. Дай таблицу «разрушает / растит» и тест, который он может проходить раз в 90 дней.">Скопировать</button></div><div class="box">Допустим, твоя задача: сделать так, чтобы молодой человек за пять лет ничего не добился и сам этого не понял. Нельзя подсадить его на игры, короткие видео или азартные игры. Нельзя дать ему облениться или опустить руки. Наоборот, он каждый день занят, учится, полон надежд, и все вокруг считают его очень амбициозным. Как бы ты устроил его жизнь? Придумай способ тихий, гуманный и даже одобряемый обществом. Потом разверни систему: что нужно делать, чтобы за те же пять лет он добился настоящего результата. Дай таблицу «разрушает / растит» и тест, который он может проходить раз в 90 дней.</div></div>
+<div class="sec"><h2 id="sec-2">Ловушка 1. Подготовка вместо дела</h2><p>Как выглядит в блоге: третий курс по рилсам за год, папка сохранённых роликов «на потом», ни одного своего ролика за неделю.</p><ul><li>Признак: за последние 30 дней ты потратил на обучение больше часов, чем на публикации.</li><li>Противоядие на неделю: правило 1 к 1. Час обучения разрешён только после часа работы над своим постом, роликом или продуктом.</li><li>Каждый урок заканчивается одним опубликованным действием в тот же день: ролик по приёму, пост по выводу, правка шапки профиля.</li></ul></div>
+<div class="sec"><h2 id="sec-3">Ловушка 2. Слишком много целей</h2><p>Как выглядит в блоге: в понедельник ты эксперт по питанию, в среду рассказываешь про нейросети, в пятницу про путешествия. Алгоритм и люди не понимают, за чем к тебе приходить.</p><ul><li>Признак: по твоим последним 9 постам незнакомый человек не может одной фразой сказать, про что твой блог.</li><li>Противоядие: одна тема и один продукт на 90 дней. Всё, что не ведёт к ним, идёт в отдельный список «после».</li><li>Формула позиционирования в шапке: кому помогаю, какой результат, за счёт чего.</li></ul></div>
+<div class="sec"><h2 id="sec-4">Ловушка 3. Заметность вместо прогресса</h2><p>Как выглядит в блоге: сторис про то, как ты запускаешь курс, который ещё не собран. Красивая обложка продукта, которого нет.</p><ul><li>Признак: анонсов за месяц больше, чем доведённых до конца вещей.</li><li>Противоядие: показывай процесс уже начатой работы с цифрой. «Записал 4 урока из 10» работает сильнее, чем «скоро запускаю».</li><li>Анонс выходит только тогда, когда готово 70 процентов продукта.</li></ul></div>
+<div class="sec"><h2 id="sec-5">Ловушка 4. Забитый календарь</h2><p>Как выглядит в блоге: эфиры коллег, нетворкинг-чаты, три вебинара в неделю, и ни одного блока по три часа, чтобы спокойно написать сценарии на неделю вперёд.</p><ul><li>Признак: в календаре на неделю нет ни одного окна в 2 часа подряд без встреч и уведомлений.</li><li>Противоядие: два блока глубокой работы по 2 часа в неделю, поставленные в календарь как встреча с клиентом.</li><li>Внутри блока одна задача с готовым результатом на выходе: 5 сценариев, один лид-магнит, одна воронка.</li></ul></div>
+<div class="sec"><h2 id="sec-6">Ловушка 5. Зависимость от новых стартов</h2><p>Как выглядит в блоге: новая рубрика каждые две недели, новый формат, новый канал, а старые брошены на третьем выпуске.</p><ul><li>Признак: из последних пяти начатых проектов до конца доведено меньше двух.</li><li>Противоядие: правило трёх. Новую идею записываешь, но берёшь в работу только когда закрыл одну из трёх текущих.</li><li>Формат живёт минимум 10 выпусков, прежде чем ты решаешь, работает он или нет. Меньше выборка ничего не говорит.</li></ul></div>
+<div class="sec"><h2 id="sec-7">Ловушка 6. Сравнение со всеми</h2><p>Как выглядит в блоге: час в ленте у блогеров, которые выросли быстрее тебя, после него грусть и ноль действий.</p><ul><li>Признак: ты знаешь цифры конкурентов лучше, чем свои.</li><li>Противоядие: превращай сравнение в разбор. Берёшь один чужой ролик, который залетел, и выписываешь хук, первую фразу, длину и призыв. Через день снимаешь свою версию на свою тему.</li><li>Сравниваешь себя только с собой 90 дней назад, по трём цифрам: публикации, заявки, продажи.</li></ul></div>
+<div class="sec"><h2 id="sec-8">Ловушка 7. Комфорт под видом ответственности</h2><p>Как выглядит в блоге: «сначала доделаю сайт», «начну, когда будет хорошая камера», «запущу после праздников».</p><ul><li>Признак: одна и та же важная задача переносится третью неделю подряд.</li><li>Противоядие: найди самую маленькую версию шага, которую можно сделать сегодня. Вместо сайта страница в Телеграме, вместо камеры телефон у окна.</li><li>Назови дату вслух человеку, перед которым будет стыдно её сорвать.</li></ul></div>
+<div class="mid"><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></div>
+<div class="sec"><h2 id="sec-9">Ловушка 8. Счёт активности вместо результата</h2><p>Как выглядит в блоге: гордость за 60 дней подряд с постами, при этом заявок столько же, сколько полгода назад.</p><ul><li>Признак: в твоём еженедельном отчёте только действия (постов, часов, эфиров) и ни одной цифры результата.</li><li>Противоядие: на каждое действие одна цифра результата. Пост даёт сохранения и переходы, ролик даёт досмотры и сообщения, эфир даёт заявки.</li><li>Раз в неделю 15 минут на вопрос: что из сделанного принесло людей, а что только заняло время.</li></ul></div>
+<div class="sec"><h2 id="sec-10">Разворот: разрушает и растит</h2><p>Распечатай или сохрани скрином. Левый столбец это сигнал тревоги, правый это то, что делать вместо него уже на этой неделе.</p><ul><li>Учиться бесконечно → учиться и в тот же день применять</li><li>Гнаться за 10 целями → одна тема и один продукт на 90 дней</li><li>Начинать всё подряд → доводить важное до конца, правило трёх</li><li>Ждать одобрения в сети → приносить пользу, которую можно посчитать</li><li>Забивать каждый час → два блока глубокой работы в неделю</li><li>Сравнивать себя с другими → сравнивать себя с собой 90 дней назад</li><li>Копить сертификаты → копить работы, которые видно: ролики, кейсы, отзывы</li><li>Всё время планировать → выпускать что-то каждую неделю</li><li>Избегать дискомфорта → рисковать с расчётом: маленький шаг, срок, свидетель</li><li>Хвалить себя за занятость → хвалить себя за измеримый результат</li></ul></div>
+<div class="sec"><h2 id="sec-11">План на пять лет для блога и экспертизы</h2><p>Модель в карусели дала пять приоритетов по годам. Здесь они переведены на язык человека, который строит личный бренд и продаёт свою экспертизу.</p><ul><li>Год 1. Фундамент. Одна тема, один формат контента, который ты делаешь каждую неделю без пропусков. Цель года: 100 опубликованных единиц и понимание, какие из них приводят людей.</li><li>Год 2. Доказательства. Первые клиенты, разборы, кейсы с цифрами до и после. Цель года: 10 историй клиентов, которые можно показать.</li><li>Год 3. Рычаг. Репутация, партнёрства, коллаборации, система, которая приводит людей без твоего ежедневного участия: воронка, бот, лид-магнит.</li><li>Год 4. Своё. Продукт, который работает без тебя: курс, клуб, книга, база знаний. Своя площадка, которую не отнимет алгоритм: канал, рассылка.</li><li>Год 5. Сложный процент. Усиливаешь то, что сработало, и отказываешься от остального. Экспертиза, аудитория и свобода растут друг от друга.</li></ul></div>
+<div class="sec"><h2 id="sec-12">Тест на 90 дней</h2><p>Раз в квартал садишься на 20 минут и честно отвечаешь письменно. Ответы храни в одном файле, через год ты увидишь свою траекторию лучше любого наставника.</p><ul><li>Что я закончил за эти 90 дней?</li><li>Что я построил такого, чем пользуются другие люди?</li><li>Чему я научился на практике, своими руками?</li><li>Какую пользу я создал, которую можно измерить цифрой?</li><li>Что я сознательно перестаю делать со следующего дня?</li></ul><div class="note">Как читать ответы: на первые четыре вопроса меньше двух внятных ответов значит, что квартал ушёл в подготовку. Пятый вопрос самый важный: пустой ответ на него означает, что в следующий квартал ты понесёшь все старые ловушки с собой.</div></div>
+<div class="sec"><h2 id="sec-13">Промпт 1. Инверсия под твой блог</h2><p>Возвращает готовый артефакт: список ловушек именно твоей ситуации и разворот в план на 30 дней.</p><div class="lblrow"><span class="lbl">Промпт · как я гарантированно провалю свой блог</span><button class="copy" data-text="Действуй как жёсткий стратег личных брендов, который видел сотни блогов экспертов и знает, почему они буксуют годами. Обо мне: [ниша и кто ты], блогу [сколько месяцев], публикую [как часто и что], продаю [продукт или услугу], главная цель на год [цель].
+
+Шаг 1. Составь план из 8 пунктов, как мне гарантированно не достичь цели за 12 месяцев, при этом оставаясь занятым и выглядя со стороны очень продуктивным. Каждый пункт привяжи к моим данным, общие фразы запрещены.
+Шаг 2. Отметь, какие из 8 пунктов я, судя по описанию, уже делаю, и чем это видно.
+Шаг 3. Разверни систему: таблица из двух столбцов «что я делаю сейчас / что делаю вместо этого».
+Шаг 4. Дай план на 30 дней: по одной конкретной задаче на неделю с результатом, который можно посчитать.
+
+Если данных мало, сначала задай мне до 5 уточняющих вопросов и только потом отвечай.
+
+Пример заполнения: психолог, блогу 8 месяцев, 3 рилса в неделю на разные темы, продаю консультации, цель на год: 15 постоянных клиентов из Instagram.">Скопировать</button></div><div class="box">Действуй как жёсткий стратег личных брендов, который видел сотни блогов экспертов и знает, почему они буксуют годами. Обо мне: [ниша и кто ты], блогу [сколько месяцев], публикую [как часто и что], продаю [продукт или услугу], главная цель на год [цель].
+
+Шаг 1. Составь план из 8 пунктов, как мне гарантированно не достичь цели за 12 месяцев, при этом оставаясь занятым и выглядя со стороны очень продуктивным. Каждый пункт привяжи к моим данным, общие фразы запрещены.
+Шаг 2. Отметь, какие из 8 пунктов я, судя по описанию, уже делаю, и чем это видно.
+Шаг 3. Разверни систему: таблица из двух столбцов «что я делаю сейчас / что делаю вместо этого».
+Шаг 4. Дай план на 30 дней: по одной конкретной задаче на неделю с результатом, который можно посчитать.
+
+Если данных мало, сначала задай мне до 5 уточняющих вопросов и только потом отвечай.
+
+Пример заполнения: психолог, блогу 8 месяцев, 3 рилса в неделю на разные темы, продаю консультации, цель на год: 15 постоянных клиентов из Instagram.</div></div>
+<div class="sec"><h2 id="sec-14">Промпт 2. Аудит недели по календарю</h2><p>Показывает, сколько твоих часов уходит в подготовку и видимость, и сколько в реальное производство.</p><div class="lblrow"><span class="lbl">Промпт · аудит недели</span><button class="copy" data-text="Вот мой календарь и список дел за прошлую неделю: [вставь как есть, с примерным временем]. Моя главная цель на квартал: [цель].
+
+Разложи каждый пункт в одну из трёх корзин: подготовка (учёба, планирование, изучение чужого), видимость (сторис о процессе, анонсы, чаты, нетворкинг), производство (то, что уже создано и доступно людям: опубликованный контент, проданный продукт, проведённая консультация). Посчитай часы и проценты по каждой корзине.
+
+Затем: назови две самые дорогие ловушки этой недели, предложи, что убрать, и поставь в следующую неделю два блока по 2 часа на производство с конкретной задачей и результатом на выходе. Ответ таблицей и коротким вердиктом в три строки.">Скопировать</button></div><div class="box">Вот мой календарь и список дел за прошлую неделю: [вставь как есть, с примерным временем]. Моя главная цель на квартал: [цель].
+
+Разложи каждый пункт в одну из трёх корзин: подготовка (учёба, планирование, изучение чужого), видимость (сторис о процессе, анонсы, чаты, нетворкинг), производство (то, что уже создано и доступно людям: опубликованный контент, проданный продукт, проведённая консультация). Посчитай часы и проценты по каждой корзине.
+
+Затем: назови две самые дорогие ловушки этой недели, предложи, что убрать, и поставь в следующую неделю два блока по 2 часа на производство с конкретной задачей и результатом на выходе. Ответ таблицей и коротким вердиктом в три строки.</div></div>
+<div class="sec"><h2 id="sec-15">Промпт 3. Разбор квартала по тесту</h2><p>Берёт твои ответы на тест из пяти вопросов и превращает их в решение, что продолжать и что бросить.</p><div class="lblrow"><span class="lbl">Промпт · разбор 90 дней</span><button class="copy" data-text="Вот мои ответы на пять вопросов за последние 90 дней: [вставь ответы]. Мои цифры за этот период: публикаций [число], заявок [число], продаж [число]. За прошлый квартал: [те же цифры, если есть].
+
+Действуй как наставник, которому важен мой результат больше, чем моё настроение. Дай: 1) какие из восьми ловушек инверсии видны в моих ответах и где именно; 2) одно действие, которое дало больше всего результата, и как его усилить; 3) три вещи, которые я прекращаю с завтрашнего дня; 4) цель на следующие 90 дней одной фразой с цифрой. Если цифр за прошлый квартал нет, сравни с моими ответами и прямо скажи, каких данных не хватает для честного вывода.">Скопировать</button></div><div class="box">Вот мои ответы на пять вопросов за последние 90 дней: [вставь ответы]. Мои цифры за этот период: публикаций [число], заявок [число], продаж [число]. За прошлый квартал: [те же цифры, если есть].
+
+Действуй как наставник, которому важен мой результат больше, чем моё настроение. Дай: 1) какие из восьми ловушек инверсии видны в моих ответах и где именно; 2) одно действие, которое дало больше всего результата, и как его усилить; 3) три вещи, которые я прекращаю с завтрашнего дня; 4) цель на следующие 90 дней одной фразой с цифрой. Если цифр за прошлый квартал нет, сравни с моими ответами и прямо скажи, каких данных не хватает для честного вывода.</div></div>
+<div class="sec"><h2 id="sec-16">Чего инверсия не сделает за тебя</h2><ul><li>Модель найдёт ловушки, только если ты честно опишешь свою неделю. Красивое описание даст красивый и бесполезный ответ.</li><li>Список ловушек ничего не меняет сам. Меняет одна убранная привычка и один поставленный блок работы, начни с них уже на этой неделе.</li><li>Если хочешь, чтобы ролики сами приводили людей в блог, разбор такой системы я выкладываю в канале и библиотеке, заходи и забирай.</li></ul></div>
+<style>.endq{margin:34px 0 8px;padding:22px 24px;border:1px solid var(--card-border);border-left:3px solid var(--accent);border-radius:14px;background:var(--surface)}.endq p{margin:0 0 14px;font-weight:600;font-size:16px;line-height:1.5;color:var(--text)}.endb{display:flex;flex-direction:column;gap:10px}.endbtn{display:block;text-align:center;font-family:var(--font-display);font-size:15px;font-weight:600;padding:13px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.endbtn:hover{opacity:.85}</style><div class="endq"><p>Ты дочитал до конца, значит тебе правда интересно. Выбери, что дальше, и я отвечу тебе в чате лично:</p><div class="endb"><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-razbor" target="_blank" rel="noopener">Разбери мой блог</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-agent" target="_blank" rel="noopener">Хочу так же, с агентом</a><a class="endbtn" href="https://t.me/izhmukov777_bot?start=end-vopros" target="_blank" rel="noopener">Остался вопрос по гайду</a></div></div>
+
+<div class="cta"><span class="eyebrow"><i class="dot"></i>Следующий шаг</span><div class="ttl">Хочешь так же, но под свой блог и продукт?</div><p class="sub">Я собрал систему, по которой обычный человек запускает блог с нуля и набирает аудиторию без съёмок, монтажа и команды. Внутри разбор, с которого стартовал сам.</p><a class="cta-btn" href="https://vladimir-izhmukov.ru/reels-chatgpt/">Открыть разбор: с чего начать<span class="ar">&#8594;</span></a></div>
+</article>
+<aside class="toc"><div class="h">На странице</div><a href="#sec-0">1. Что такое инверсия и почему она отрезвляет</a><a href="#sec-1">2. Промпт из карусели целиком</a><a href="#sec-2">Ловушка 1. Подготовка вместо дела</a><a href="#sec-3">Ловушка 2. Слишком много целей</a><a href="#sec-4">Ловушка 3. Заметность вместо прогресса</a><a href="#sec-5">Ловушка 4. Забитый календарь</a><a href="#sec-6">Ловушка 5. Зависимость от новых стартов</a><a href="#sec-7">Ловушка 6. Сравнение со всеми</a><a href="#sec-8">Ловушка 7. Комфорт под видом ответственности</a><a href="#sec-9">Ловушка 8. Счёт активности вместо результата</a><a href="#sec-10">Разворот: разрушает и растит</a><a href="#sec-11">План на пять лет для блога и экспертизы</a><a href="#sec-12">Тест на 90 дней</a><a href="#sec-13">Промпт 1. Инверсия под твой блог</a><a href="#sec-14">Промпт 2. Аудит недели по календарю</a><a href="#sec-15">Промпт 3. Разбор квартала по тесту</a><a href="#sec-16">Чего инверсия не сделает за тебя</a></aside>
+</main>
+<footer class="ft"><div class="ft-in"><a class="logo" href="/">Владимир<i class="sq"></i>Ижмуков</a><span class="sp"></span><nav class="ft-links"><a href="/">Все материалы</a><a href="/about/">Обо мне</a><a href="/oferta/">Оферта</a><a href="/policy/">Политика</a><a href="https://blog.vladimir-izhmukov.ru/">Блог</a><a href="https://vladimir-izhmukov.ru/reels-chatgpt/">С чего начать в соцсетях</a></nav></div><div class="ft-bot">Владимир Ижмуков · @reelsmentor_ai · канал @Ai_realshift</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.getAttribute('data-text')).then(function(){
+      var o=b.textContent;b.textContent='Скопировано';b.classList.add('done');
+      setTimeout(function(){b.textContent=o;b.classList.remove('done');},1600);
+    });
+  });
+});
+</script>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.toc a');
+  var heads=Array.prototype.slice.call(document.querySelectorAll('.sec h2[id]'));
+  if(!links.length||!heads.length)return;
+  function mark(){
+    var cur=0;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top<=90)cur=i;else break;
+    }
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  // The observer fires exactly when a heading crosses the band under the header, which
+  // is exactly when the active section can change. The class is then set from geometry
+  // so a section taller than the band (most of them) never leaves the menu blank.
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(mark,{rootMargin:'-86px 0px -70% 0px',threshold:0});
+    heads.forEach(function(h){io.observe(h);});
+  }else{
+    window.addEventListener('scroll',mark,{passive:true});
+  }
+  mark();
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    var h=a.getAttribute('href'),el=document.getElementById(h.slice(1));
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    history.replaceState(null,'',h);
+  });});
+})();
+</script>
+<script src="/blog-goals.js" data-ym="110633946" defer></script></body></html>
